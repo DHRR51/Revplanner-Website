@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prospect Match: build prospect lists in chat, graded against your ICP | ProvenLoop</title><meta name="description" content="Prospect Match builds people lists right in ProvenChat and grades each one against your ICP, Strong, Possible or Weak. Nothing is pulled or charged until you click Run."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prospect Match | Build prospect lists from sales calls | ProvenLoop</title><meta name="description" content="Turn strong sales conversations into prospecting filters. Compare accounts with your ideal customer profile and see what to verify before reaching out."><style>
 :root{--navy:#14121F;--navy2:#1b1830;--panel:#211d33;--panel2:#2b2443;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
 --ink:#FAFAFF;--ink2:#C4B5DE;--ink3:#8E88A6;--violet:#8B5CF6;--violetL:#C5B9E4;--violetS:#E7DDFF;--teal:#ACEDD5;--amber:#FFBE81;--blue:#91BAFF;
 --grad:linear-gradient(120deg,#ff8cd6,#bc9cff 52%,#7faaff);--ease:cubic-bezier(.16,1,.3,1);--max:1180px}
@@ -219,40 +219,55 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800;letter-spac
 
 .wordmark .pl-mark{display:block}.wordmark .pl-word{display:block;height:18px;width:auto}.wordmark.sm .pl-word{height:16px}
 .beta-msg.ok{color:var(--teal);font-weight:600}.beta-msg.err{color:var(--amber)}
-.northwind{margin:26px 0 6px}.northwind iframe{display:block;width:100%;min-height:360px;border:0;border-radius:18px;overflow:hidden;background:#0A090F}
+
 .spotlight{margin:34px 0 10px}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
 .page{display:block}
 .nav{background:rgba(13,11,21,.96)!important;backdrop-filter:saturate(140%) blur(16px)}
 .betaform input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style><!-- provenloop.io head (site v9) -->
-<link rel="canonical" href="https://www.provenloop.io/prospect-match" />
+
 <meta name="theme-color" content="#7C3AED" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ProvenLoop" />
-<meta property="og:title" content="Prospect Match: build prospect lists in chat, graded against your ICP | ProvenLoop" />
-<meta property="og:description" content="Prospect Match builds people lists right in ProvenChat and grades each one against your ICP, Strong, Possible or Weak. Nothing is pulled or charged until you click Run." />
+<meta property="og:title" content="Prospect Match | Build prospect lists from sales calls | ProvenLoop" />
+<meta property="og:description" content="Turn strong sales conversations into prospecting filters. Compare accounts with your ideal customer profile and see what to verify before reaching out." />
 <meta property="og:url" content="https://www.provenloop.io/prospect-match" />
 <meta property="og:image" content="https://www.provenloop.io/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Prospect Match: build prospect lists in chat, graded against your ICP | ProvenLoop" />
-<meta name="twitter:description" content="Prospect Match builds people lists right in ProvenChat and grades each one against your ICP, Strong, Possible or Weak. Nothing is pulled or charged until you click Run." />
+<meta name="twitter:title" content="Prospect Match | Build prospect lists from sales calls | ProvenLoop" />
+<meta name="twitter:description" content="Turn strong sales conversations into prospecting filters. Compare accounts with your ideal customer profile and see what to verify before reaching out." />
 <meta name="twitter:image" content="https://www.provenloop.io/og-image.png" />
+<link rel="canonical" href="https://www.provenloop.io/prospect-match" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/provenloop-favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
 <link rel="manifest" href="/site.webmanifest" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- HubSpot tracking (NA2, portal 246125112) -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/246125112.js"></script>
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/signup.js?v=20261118"></script>
-<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6aa06a12714044000c4d360c"})},document.head.appendChild(o)}initApollo();</script><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><style id="oldnav-css">#topnav{--ink1:#F3F0F9;--ink2s:#B7B1C8;--ink3:#847E97;--line:rgba(255,255,255,.1);--violet:#7C3AED;--violet50:rgba(139,92,246,.14);--violet6:#C4B5FD;--vline:rgba(255,255,255,.14);--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6aa06a12714044000c4d360c"})},document.head.appendChild(o)}initApollo();</script>
+
+
+
+
+
+
+<!-- HubSpot tracking (NA2, portal 246125112) -->
+
+<!-- Vercel Web Analytics -->
+
+
+
+<style id="oldnav-css">#topnav{--ink1:#F3F0F9;--ink2s:#B7B1C8;--ink3:#847E97;--line:rgba(255,255,255,.1);--violet:#7C3AED;--violet50:rgba(139,92,246,.14);--violet6:#C4B5FD;--vline:rgba(255,255,255,.14);--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 #topnav .brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;color:#fff}
 #topnav .nlinks{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.82)}
 #topnav .nlinks a:hover{color:#fff}
@@ -331,31 +346,237 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800;letter-spac
 #topnav .mpanel .mrow small{display:block;color:#9A94AD;font-size:12.5px;font-weight:400;margin-top:2px}
 #topnav .mpanel .mrow.mtop{margin-top:18px;font-weight:600}
 #topnav .mpanel .mtext{padding:5px 2px;color:#B7B1C8;font-size:14px}
-#topnav.mopen{background:#0E0C14!important;z-index:1000!important}</style></head><body><svg id="oldnav-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-agents" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/><path d="M18.5 15l.6 1.8 1.9.6-1.9.6-.6 1.8-.6-1.8-1.9-.6 1.9-.6z"/></symbol><symbol id="i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15.2A2.5 2.5 0 0 1 17.5 17.7H9.3L5 20.5v-3.3A2.5 2.5 0 0 1 4 15V8.3A2.5 2.5 0 0 1 6.5 5.8h11A2.5 2.5 0 0 1 20 8.3z"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M8.2 3v17"/></symbol><symbol id="i-match" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></symbol><symbol id="i-practice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/></symbol><symbol id="i-prep" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></symbol><symbol id="i-qual" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 20v-6"/><path d="M12 20V6"/><path d="M17.5 20v-9"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2a2.8 2.8 0 0 0-3-3z"/><path d="M9 13l-2-2c3-7 8-8 12-8 0 4-1 9-8 12l-2-2"/><circle cx="14.5" cy="9.5" r="1.4"/></symbol><symbol id="i-room" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h4L10.5 9h9A1.5 1.5 0 0 1 21 10.5v7A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M3 11h18"/></symbol></svg><div class="aurora"></div><div class="vignette"></div><nav class="topnav" id="topnav"><div class="in">
-  <a class="brand" href="/"><img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="28" height="28"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="19"></a>
+#topnav.mopen{background:#0E0C14!important;z-index:1000!important}</style><style id="prospect-match-page">
+#topnav.topnav{background:#0b0913f7!important;border-bottom:1px solid #ffffff14!important}
+#topnav.topnav .in{max-width:1340px!important;margin:auto!important}
+#topnav .brand .pl-word{width:auto}
+#topnav .navitem:not(.open) .mega{opacity:0!important;visibility:hidden!important;pointer-events:none}
+#topnav .navitem:not(.open) .car{transform:none!important}
+#topnav .mega{max-height:calc(100dvh - 60px);overflow:auto}
+.fs{--copy:#c7c3d9;--muted:#ada5c6;--fence:#ffffff20;--lav:#d1baff;--pink:#ffb5e3;--sky:#a4ceff;--mint:#94e5cb;overflow:clip}
+.fs [hidden]{display:none!important}
+.fs-wrap,.betawrap{max-width:1216px;padding-inline:32px;margin-inline:auto}
+.fs-section{padding-block:clamp(56px,6vw,86px)}
+.fs [id],#beta{scroll-margin-top:84px}
+.fs :is(a,summary,button,[tabindex]):focus-visible,#topnav :is(a,button):focus-visible,.foot a:focus-visible,.betaband button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.fs button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fs :is(h1,h2,h3,p,blockquote){margin:0}
+.fs :is(h1,h2,h3){font-weight:730;letter-spacing:-.045em;line-height:1.1;text-wrap:balance;color:#faf9ff}
+.fs h2{font-size:clamp(32px,3.5vw,48px)}
+.fs h3{font-size:clamp(24px,2.1vw,30px)}
+.fs p{font-size:16px;line-height:1.6;color:var(--copy);text-wrap:pretty}
+.fs-ic{height:22px;width:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
+.fs-kicker,.fs-micro{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.145em;text-transform:uppercase;font-weight:700;color:var(--lav);line-height:1.5}
+.fs-kicker i{width:7px;height:7px;border-radius:50%;background:#d6adff;box-shadow:0 0 0 4px #c877fa18,0 0 20px 3px #b865ff;margin-left:4px}
+.fs-kicker+h2{margin-top:14px}
+.fs-intro{background:radial-gradient(ellipse at 78% 44%,#794ce622,transparent 60%)}
+.fs-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,76px);align-items:center;padding-block:clamp(56px,6vw,92px)}
+.fs *{min-width:0}
+.fs-copy h1{font-size:clamp(43px,4.5vw,63px);font-weight:790;line-height:1.03;letter-spacing:-.057em;margin:20px 0 23px}
+.fs-copy h1 span,.fs-diffintro h2 span{display:block;background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:.06em}
+.fs-copy p{font-size:clamp(17px,1.45vw,19px);line-height:1.54;max-width:47ch}
+.fs-actions,.fs-bandtop,.fs-caption,.fs-audience,.fs-leader,.fs-bar,.fs-row,.fs-result,.fs-hub,.fs-step{display:flex;align-items:center;gap:12px}
+.fs-actions{margin-top:28px;gap:22px;flex-wrap:wrap}
+.fs-actions .btn,.betaband .btn.primary{line-height:1.35;font-family:inherit;font-size:15px;font-weight:700;min-height:48px;padding:12px 20px;justify-content:center}
+.fs-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:15px;font-weight:600;color:#dacaff}
+.fs-link:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.fs-link .fs-ic,.fs-actions .fs-ic{width:18px;height:18px}
+.fs-stage{isolation:isolate;position:relative;padding:24px 25px 22px;border-radius:25px;border:1px solid transparent;background:linear-gradient(125deg,#211a35,#100e20 79%) padding-box,linear-gradient(138deg,#dfaeff80,#a483fb35 48%,#7cb3ff77) border-box;box-shadow:0 32px 80px -28px #000b,0 0 110px -45px #7852ec99}
+.fs-stage:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(1px 1px,#c9aef452 80%,transparent) 0 0/17px 17px;mask-image:linear-gradient(transparent 20%,black 53%,transparent 90%)}
+.fs-caption,.fs-bandtop,.fs-row{justify-content:space-between;flex-wrap:wrap}
+.fs-caption strong{font-weight:650;font-size:17px;letter-spacing:-.025em}
+.fs-status,.fs-ready{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;font-weight:550;padding:5px 10px;border-radius:25px;color:#c4c1ea;border:1px solid #a7a1e145;background:#a7a1e10d}
+.fs .is-dev{color:#ffd29c;background:#e4983810;border-color:#ffd29c44}
+.fs .is-beta,.fs-ready{color:var(--mint);border-color:#7adac644;background:#74e5c10d}
+.fs-band,.fs-lower{background:#141020cc;border-block:1px solid var(--fence)}
+.fs-band .fs-wrap{padding-block:42px 50px}
+.fs-bandtop{justify-content:flex-start;gap:16px}
+.fs-band h2{font-size:clamp(26px,2.6vw,36px)}
+.fs-three{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:34px}
+.fs-three>div{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:12px}
+.fs-three>div+div{border-left:1px solid var(--fence);padding-left:11%}
+.fs-three .fs-ic{color:var(--pink);width:26px;height:26px}
+.fs-three>div:nth-child(2) .fs-ic{color:var(--lav)}
+.fs-three>div:nth-child(3) .fs-ic{color:var(--sky)}
+.fs-three h3{font-size:24px;letter-spacing:-.032em}
+.fs-three p{grid-column:1/-1}
+.fs details{border-bottom:1px solid var(--fence)}
+.fs summary{list-style:none;cursor:pointer;font-size:17px;font-weight:570;display:flex;align-items:center;gap:14px;line-height:1.4;padding:20px 0}
+.fs summary::-webkit-details-marker{display:none}
+.fs summary:hover{color:#d9c6ff}
+.fs summary .fs-ic:last-child{margin-left:auto;color:var(--lav)}
+.fs details[open] summary .fs-ic:last-child{transform:rotate(45deg)}
+.fs-answers{display:grid;grid-template-columns:.85fr 1.25fr;gap:9%}
+.fs-answers h2{font-size:clamp(27px,2.6vw,35px);margin-bottom:15px}
+.fs-answers details p{padding:0 25px 20px 0}
+.fs-answers p a,.fs-joinnote a{color:#ddcbfe;text-decoration:underline;text-underline-offset:4px}
+.fs-lower{border-bottom:0}
+#beta{margin:0}
+.betawrap{padding-block:60px}
+.betatext h2{line-height:1.14;letter-spacing:-.03em}
+.betatext p{line-height:1.55;font-size:16px;color:#ccc7e0}
+.betaform input{min-width:150px;height:48px}
+.beta-msg:empty{display:none}
+.fs-joinnote{color:#c7bedb;font-size:14px;margin-top:10px}
+.nc .fs-intro{background:radial-gradient(ellipse at 78% 45%,#663acc34,transparent 56%)}
+.nc .fs-hero{grid-template-columns:1fr 1.02fr;gap:clamp(30px,4.7vw,67px);padding-block:clamp(44px,4.8vw,75px)}
+.nc-brand,.nc-top,.nc-switch,.nc-clipboard,.nc .nc-copy,.nc-tabs,.nc-tabs button,.nc-tag,.nc-change,.nc-trail>div{display:flex;align-items:center;gap:11px}
+.nc-brand{flex-wrap:wrap;gap:8px 13px}.nc-brand strong{font-size:clamp(22px,2.1vw,28px);font-weight:665;letter-spacing:-.04em}
+.nc .fs-copy h1{font-size:clamp(42px,4.61vw,63px);line-height:1.045;letter-spacing:-.057em;margin:18px 0 22px}
+.nc .fs-copy h1 span{padding-right:.04em}.nc .fs-copy p+p{margin-top:14px}
+.nc-stage{max-width:590px;margin-inline:auto;width:100%}
+.nc-top strong{font-size:20px;letter-spacing:-.035em;font-weight:650}.nc-top .fs-status{margin-left:auto}
+.nc-switch{border:1px solid #ffffff20;border-radius:13px;padding:4px;gap:4px;background:#0a0816bf;margin:18px 0 12px}
+.nc .nc-switch button{flex:1;min-height:40px;border-radius:9px;font-size:14px;font-weight:610;color:var(--copy);padding:9px 5px;line-height:1.35}
+.nc-switch button:hover,.nc .nc-tabs button:hover{background:#ffffff0b;color:white}
+.nc .nc-switch button[aria-pressed=true]{background:linear-gradient(110deg,#46325f,#36305d);box-shadow:inset 0 0 0 1px #d0bcff42,0 2px 8px #0004;color:white}
+.nc-change small,.nc-tag{font-size:11.5px;letter-spacing:.11em;line-height:1.35;text-transform:uppercase;color:var(--lav);font-weight:650}
+.nc-clipboard{flex-wrap:wrap;gap:10px 14px;margin-top:17px}
+.nc .nc-copy{font-size:14px;line-height:1.3;padding:11px 16px;border-radius:11px;min-height:43px;border:1px solid #ccb2ff55;background:#c7a2fa13;color:#efe5ff;justify-content:center;font-weight:615;gap:8px}
+.nc .nc-copy:hover{background:#ccb2ff29}.nc-copy .fs-ic{height:17px;width:17px}
+.nc-clipboard span:empty{display:none}.nc-clipboard span{font-size:13px;color:var(--mint);line-height:1.42;flex:1 1 130px}
+.nc-clipboard textarea{font:inherit;font-size:14px;line-height:1.5;resize:vertical;background:#100d1b;color:#eee9ff;border:1px solid #b192ed88;padding:12px;flex:1 1 100%;border-radius:10px}
+.nc-stage .nc-clipboard{justify-content:center}.nc-stage .nc-copy{width:100%}.nc-stage .nc-clipboard span{text-align:center}
+.nc-stage figcaption{color:var(--muted);font-size:12.5px;line-height:1.4;text-align:center;text-wrap:balance;margin-top:13px}
+.nc .fs-band .fs-wrap{padding-block:44px 48px}.nc .fs-three{gap:3%;margin-top:30px}.nc .fs-three>div+div{padding-left:9%}
+.nc .fs-three h3{font-size:clamp(21px,1.75vw,24px)}.nc .fs-three .fs-link{grid-column:1/-1;min-height:28px}
+.nc .fs-three .fs-link .fs-ic{width:18px;height:18px}
+.nc .nc-intro{font-size:17px;max-width:66ch;margin-top:14px}
+.nc-tabs{margin:29px 0 24px;gap:8px;border-bottom:1px solid var(--fence)}
+.nc .nc-tabs button{justify-content:center;align-self:stretch;flex:1;gap:9px;padding:15px 5px;border-bottom:2px solid transparent;line-height:1.3;color:var(--copy);font-size:16px;font-weight:610}
+.nc .nc-tabs [aria-selected=true]{color:white;border-color:#c8a7ff;background:linear-gradient(0deg,#ab76ee22,transparent)}
+.nc-tabs button .fs-ic,.nc-tag .fs-ic{width:20px;height:20px;color:var(--lav)}
+.nc-plain{display:none}.nc-panel:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.nc-pair{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid #d1b1ff36;border-radius:22px;overflow:hidden;background:linear-gradient(130deg,#191524,#100f1b)}
+.nc-source{background:radial-gradient(ellipse at 20% 0%,#9a56ab15,transparent 78%)}
+.nc-source .nc-tag,.nc-source .nc-tag .fs-ic{color:var(--pink)}
+.nc-ask{border-left:1px solid var(--fence);background:linear-gradient(135deg,#30234bba,#1b1c32b0)}
+.nc .nc-source blockquote,.nc .nc-ask h3{font-size:clamp(23px,2.15vw,30px);line-height:1.28;letter-spacing:-.032em;font-weight:610;margin-top:18px;text-wrap:pretty}
+.nc-ask .nc-copy{color:#211831;background:#eae1ff}.nc-ask .nc-copy:hover{background:white}
+.nc .nc-note{font-size:13.5px;color:#b6afc9;margin-top:16px;line-height:1.55}
+.nc-team{background:radial-gradient(ellipse at 15% 43%,#6638ac24,transparent 70%),#120f1b;border-block:1px solid var(--fence)}
+.nc-split{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(32px,5.5vw,79px);align-items:center}
+.nc-split h2,.nc-split p,.nc-split .fs-link{margin-top:16px}.nc-split p{font-size:17px}
+.nc-cascade{padding:21px 23px 8px;background:linear-gradient(135deg,#261f3b,#171324);border:1px solid #d0afff38;border-radius:20px}
+.nc-change{padding:16px;align-items:flex-start;border-radius:13px;gap:13px;background:linear-gradient(120deg,#40253f,#2b2040);border:1px solid #eb9bd94a}
+.nc-change small,.nc-change .fs-ic{color:var(--pink)}.nc-change strong{font-size:17px;font-weight:600;line-height:1.4}
+.nc-trail>div{isolation:isolate;position:relative;gap:14px;padding:15px 0 14px 8px;align-items:flex-start}
+.nc-trail .fs-ic{border:1px solid #bd98ff40;width:38px;height:38px;background:#2a2140;color:var(--lav);border-radius:12px;padding:8px}
+.nc-trail>div:before{position:absolute;content:"";left:26px;top:0;bottom:0;width:1px;background:#bd9deb6b;z-index:-1}
+.nc-trail>div:last-child:before{bottom:calc(100% - 18px)}.nc-trail>div:last-child .fs-ic{color:var(--sky)}
+.nc-trail b,.nc-trail span{display:block}.nc-trail b{font-size:16px;font-weight:620}.nc-trail span{font-size:15px;line-height:1.5;color:var(--copy);margin-top:3px}
+@media(max-width:1090px){
+ .fs-wrap,.betawrap{padding-inline:25px}.nc .fs-hero{gap:26px;grid-template-columns:.96fr 1.04fr}.nc-stage{padding:19px}
+ .nc .fs-actions{gap:8px 16px}.nc .fs-actions .btn{padding-inline:15px}
+ .nc .fs-three>div{grid-template-columns:1fr}.nc .fs-three>div+div{padding-left:8%}
+}
+@media(max-width:920px){
+ .nc .fs-hero{grid-template-columns:1fr;gap:28px;padding-block:38px}.nc .fs-copy{max-width:700px;margin:auto;text-align:center}
+ .nc .fs-copy h1{font-size:clamp(40px,6.25vw,55px)}.nc .fs-copy p{margin-inline:auto;max-width:56ch}.nc .fs-actions,.nc-brand{justify-content:center}
+ .nc .fs-three h3{font-size:20px}.nc-split{gap:26px}.nc-cascade{padding:15px 16px 6px}.betawrap{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:740px){
+ .fs-wrap,.betawrap{padding-inline:20px}.fs-section,.betawrap,.nc .fs-band .fs-wrap{padding-block:42px}
+ .nc .fs-hero{padding-block:33px 38px}.nc .fs-three,.nc .nc-pair,.nc-split,.nc .fs-answers{grid-template-columns:1fr;gap:21px}
+ .nc .fs-three>div{grid-template-columns:auto 1fr;gap:9px 11px}.nc .fs-three>div+div{padding-left:0;border:0;border-top:1px solid var(--fence);padding-top:20px}
+ .nc .fs-three p{font-size:15.5px}.nc .fs-three h3{font-size:22px}.nc .nc-pair{gap:0}.nc-ask{border-left:0;border-top:1px solid var(--fence)}
+ .nc .nc-tabs button{font-size:14px;flex-direction:column;gap:7px;padding:12px 4px}.nc-tabs{gap:2px;margin:23px 0 18px}
+ .nc .nc-source blockquote,.nc .nc-ask h3{margin-top:12px}
+}
+@media(max-width:560px){
+ .nc .fs-copy{text-align:left}.nc-brand,.nc .fs-actions{justify-content:flex-start}.nc .fs-copy h1{font-size:clamp(36px,9vw,48px);margin:15px 0 18px}.nc .fs-copy p{font-size:16px}
+ .nc .fs-actions{margin-top:22px;gap:6px 14px}.nc .fs-actions .btn,.nc .fs-actions .fs-link{font-size:14px}.nc .fs-actions .btn{padding:10px 12px;min-height:44px}
+ .nc-stage{padding:16px;border-radius:19px}.nc-top{gap:7px}.nc-top strong{font-size:17px}.nc-top .fs-status{font-size:11px;padding:4px 8px}.nc-top img{width:22px;height:22px}
+ .nc .nc-tabs button{flex:1 0 42%;flex-direction:row;font-size:14px;gap:7px;min-height:45px}.nc-tabs{flex-wrap:wrap;gap:3px}.nc-tabs .fs-ic{width:16px;height:16px}
+ .nc .fs-kicker{font-size:11px;letter-spacing:.1em}.nc-source,.nc-ask{padding:19px}.nc .nc-ask .nc-copy{width:100%}.nc .nc-intro{font-size:16px}
+ .nc-change{padding:13px}.nc-trail>div{gap:12px;padding-left:0}.nc-trail>div:before{left:18px}
+ .betaform .btn.primary,.betaform input{width:100%;flex-basis:100%}#topnav.topnav .in{padding:0 14px!important}
+}
+@media(max-width:395px){
+ #topnav .brand .pl-word{height:14px!important}#topnav .brand .pl-mark{width:20px!important;height:20px!important}#topnav .brand{gap:4px}
+ #topnav.topnav .btn.w{font-size:11.5px!important;padding:8px!important}#topnav.topnav .in{padding:0 10px!important}#topnav .nhamb{margin-left:6px}
+ .fs-wrap,.betawrap{padding-inline:16px}.nc .fs-actions{gap:4px 10px}.nc .fs-actions .fs-link{font-size:13px}.nc .fs-actions .btn{padding-inline:10px}
+ .nc-stage{padding:13px}.nc .nc-tabs button{font-size:13px}.nc-top strong{font-size:16px}
+ .nc-top .fs-status{font-size:10.5px;padding-inline:6px}.nc-top{gap:6px}
+}
+@media(max-width:350px){.nc .fs-copy h1{font-size:32px}.nc .nc-tabs .fs-ic{display:none}.nc-top strong{font-size:15px}.nc-top img{width:18px;height:18px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.nc *{transition:none!important}}
+@media(forced-colors:active){.nc .fs-copy h1 span{color:CanvasText}.nc-tabs [aria-selected=true],.nc-switch [aria-pressed=true]{outline:2px solid Highlight}}
+.nc .fs-copy h1{font-size:clamp(42px,4.4vw,60px);line-height:1.05}
+.pm-calls,.pm-set,.pm-research,.pm-reply{position:relative}
+.nc .pm-prompt{background:linear-gradient(110deg,#483562,#332a55);padding:13px 17px;color:#faf4ff;font-size:clamp(15px,1.27vw,17px);line-height:1.5;letter-spacing:-.015em;font-weight:570;border-radius:15px 15px 3px 15px;max-width:max-content;margin:18px 0 20px auto}
+.pm-cap,.pm-call,.pm-chips,.pm-profile,.pm-account,.pm-action,.pm-icon{display:flex;align-items:center;gap:10px}
+.pm-cap,.pm-research small{font-size:12px;line-height:1.4;font-weight:620;color:var(--lav);letter-spacing:.075em;text-transform:uppercase}
+.pm-cap span+span{margin-left:auto;text-transform:none;font-weight:500;color:var(--copy);letter-spacing:0;font-size:13px}
+.pm-call{padding:12px 0;gap:12px}.pm-call+.pm-call{border-top:1px solid var(--fence)}
+.pm-call strong,.pm-call small,.pm-source strong,.pm-research small{display:block}
+.pm-call strong{font-size:16px;color:#faf7ff;font-weight:640;line-height:1.4}
+.pm-call small{font-size:13px;color:#c9c3dd;line-height:1.45;margin-top:1px}
+.pm-icon{width:38px;height:38px;background:#d299fb16;border:1px solid #d99ffa45;border-radius:11px;justify-content:center;flex:none;color:#fbb7ec}
+.pm-call:nth-child(2) .pm-icon{background:#7aaef517;border-color:#8bb6fa45;color:#9dc6ff}
+.nc .pm-toggle{margin-left:auto;font-size:13px;color:#e0d3ff;font-weight:580;border:1px solid #d1aeff46;padding:9px 12px;min-height:40px;border-radius:11px;flex:none}
+.nc .pm-toggle:hover{background:#c5a2ff1c}
+.pm-call.off strong{color:#b2abc4;text-decoration:line-through}.pm-call.off .pm-icon{opacity:.45}.pm-call.off .pm-toggle{color:var(--mint)}
+#pm-filter{border-radius:15px;padding:15px 16px;background:linear-gradient(118deg,#27203d,#1e1c35);border:1px solid #c392ff3d;margin-top:4px}
+.pm-set .pm-cap{gap:7px;color:var(--mint)}.pm-cap .fs-ic{width:17px;height:17px}
+.pm-chips,.pm-profile{flex-wrap:wrap;gap:6px;margin-top:11px}
+.pm-chips span,.pm-profile span,.pm-badge{font-size:13px;line-height:1.38;border:1px solid #c3a1ff32;background:#b19cee14;color:#e9ddff;border-radius:8px;padding:5px 9px;font-weight:520}
+.nc .pm-chips p{font-size:14px}
+.nc .pm-tip{color:#ccc4df;margin-top:14px;font-size:13px}
+.pm-profile{margin-top:24px;gap:8px}.pm-profile strong{margin-right:5px;font-size:15px}.pm-profile span{font-size:14px;padding:7px 11px;border-radius:10px}
+.nc-tabs .pm-dot{height:8px;width:8px;flex:none;border-radius:50%;background:currentColor}
+.strong,.match{color:var(--mint)}.partial,.nomatch{color:#ffca94}.no_match{color:#ffb5d3}.unknown,.insufficient{color:#c4c1da}
+.nc .nc-pair{grid-template-columns:1.02fr 1fr}
+.nc .nc-source,.nc .nc-ask{padding:clamp(25px,2.7vw,37px)}
+.pm-account{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.pm-badge{border-radius:30px;border-color:currentColor;line-height:1.24;font-size:13px}
+.nc-source dl,.nc-source dt,.nc-source dd{margin:0}
+.nc-source dl>div{display:grid;grid-template-columns:1fr 1.24fr auto;align-items:center;gap:10px;padding:14px 0;font-size:15px;line-height:1.4;border-top:1px solid var(--fence)}
+.nc-source dl>div:last-child{padding-bottom:0}.nc-source dt{color:var(--copy)}.pm-verdict{font-size:13px;font-weight:570}
+.nc .nc-ask{display:flex;flex-direction:column;justify-content:center}.nc .nc-ask h3{margin:12px 0}.pm-action{align-items:flex-start;font-size:15.5px;line-height:1.5;color:#dceaff;border-top:1px solid #bdb0f633;padding-top:16px;margin-top:18px}.pm-action .fs-ic{color:var(--sky)}
+.nc .pm-research{background:linear-gradient(145deg,#251e38,#151224);padding:clamp(19px,2.25vw,29px);border-radius:22px;border:1px solid #e0b0ff38}
+.nc .pm-source{background:#07071152;border:1px solid var(--fence);border-radius:12px;padding:14px 16px;margin:17px 0}
+.pm-research small{color:var(--pink);font-size:11px}.pm-source strong,.pm-opener blockquote{color:white;line-height:1.42;font-weight:570;margin-top:6px}
+.pm-source strong{font-size:16px}.pm-opener blockquote{font-size:clamp(18px,1.65vw,22px);letter-spacing:-.025em}
+.pm-opener small{color:var(--mint)}.pm-research .nc-clipboard{margin-top:10px}
+.pm-reply{padding:5px 2px 0}.pm-reply blockquote{font-size:16px;color:#eaddff;line-height:1.5}.nc .pm-reply p{margin-top:7px;font-size:15px}
+.nc .nc-preview .is-dev{color:#f4bfe1;background:#ec91cc0c;border-color:#df96d151}
+.nc-questions{border-top:1px solid var(--fence);background:#110e1b}.nc details .nc-clipboard{margin:0 0 18px}
+.nc .nc-clipboard textarea{width:100%}.nc .nc-split .nc-trail span{line-height:1.48}
+@media(max-width:1010px){.nc-source dl>div{grid-template-columns:1fr auto;gap:3px}.nc-source dt{grid-column:1/-1;font-size:13px}.nc .nc-ask,.nc .nc-source{padding:23px}.nc .pm-call{gap:9px}.nc .pm-toggle{padding-inline:9px}}
+@media(max-width:920px){.nc .fs-copy h1{font-size:clamp(38px,6.2vw,54px)}.nc .fs-copy .fs-kicker{justify-content:center}.nc .nc-tabs button{font-size:14.5px}.nc .nc-split{grid-template-columns:1fr 1.16fr}}
+@media(max-width:740px){.nc .nc-split,.nc .nc-pair{grid-template-columns:1fr}.nc .nc-ask,.nc .nc-source{padding:21px}.nc-source dl>div{grid-template-columns:1fr 1.25fr auto;gap:7px}.nc-source dt{grid-column:auto;font-size:14px}.pm-profile strong{flex-basis:100%}.nc .nc-tabs button{flex-direction:row}.nc .pm-profile span{font-size:13px}.pm-profile{gap:6px}}
+@media(max-width:560px){.nc .fs-copy h1{font-size:clamp(33px,8.4vw,45px)}.nc .fs-copy .fs-kicker{justify-content:flex-start}.nc .pm-prompt{margin:13px 0 15px;padding:11px 13px}.nc .pm-icon{width:31px;height:31px}.nc .pm-icon .fs-ic{width:18px}.pm-call small{font-size:12px}.pm-call strong{font-size:15px}.nc .pm-toggle{font-size:12px}.nc .nc-tabs button{flex-basis:45%;font-size:13.5px}.nc .pm-account h3{font-size:22px}.nc-source dl>div{grid-template-columns:1fr auto;gap:3px;padding:11px 0}.nc-source dt{grid-column:1/-1;font-size:12.5px}.pm-chips span{font-size:12px;padding:4px 7px}#pm-filter{padding:12px}.pm-badge{font-size:12px}}
+@media(max-width:420px){.pm-call .pm-icon{display:none}.nc .nc-top strong{font-size:15px}.nc .fs-stage{padding:14px}.nc .nc-top .fs-status{font-size:10px}.nc .nc-tabs button{font-size:13px}.pm-call small{line-height:1.55}}
+@media(max-width:355px){.nc .nc-top{flex-wrap:wrap}.nc .nc-top .fs-status{margin-left:0}.nc .pm-research{padding:15px}.nc .nc-tabs button{gap:4px}.nc .pm-call{display:grid;grid-template-columns:1fr auto}.nc .pm-toggle{padding-inline:6px}}
+@media(prefers-reduced-motion:no-preference){.pm-set:not([hidden]),.nc-panel:not([hidden]),.pm-reply:not([hidden]){animation:pmIn .22s ease-out}@keyframes pmIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+<noscript><style>.nc .nc-panel[hidden],.nc .pm-reply[hidden]{display:block!important;margin-block:18px}.nc .nc-tabs,.nc .nc-clipboard,.nc .nc-switch,.nc .pm-toggle,.nc .pm-tip{display:none!important}.nc .nc-plain{display:block}</style></noscript></head><body><svg id="oldnav-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-agents" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/><path d="M18.5 15l.6 1.8 1.9.6-1.9.6-.6 1.8-.6-1.8-1.9-.6 1.9-.6z"/></symbol><symbol id="i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15.2A2.5 2.5 0 0 1 17.5 17.7H9.3L5 20.5v-3.3A2.5 2.5 0 0 1 4 15V8.3A2.5 2.5 0 0 1 6.5 5.8h11A2.5 2.5 0 0 1 20 8.3z"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M8.2 3v17"/></symbol><symbol id="i-match" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></symbol><symbol id="i-practice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/></symbol><symbol id="i-prep" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></symbol><symbol id="i-qual" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 20v-6"/><path d="M12 20V6"/><path d="M17.5 20v-9"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2a2.8 2.8 0 0 0-3-3z"/><path d="M9 13l-2-2c3-7 8-8 12-8 0 4-1 9-8 12l-2-2"/><circle cx="14.5" cy="9.5" r="1.4"/></symbol><symbol id="i-room" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h4L10.5 9h9A1.5 1.5 0 0 1 21 10.5v7A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M3 11h18"/></symbol></svg><div class="aurora"></div><div class="vignette"></div><nav aria-label="Primary" class="topnav" id="topnav"><div class="in">
+  <a class="brand" href="/"><img class="pl-mark" src="/pl-mark-64.png" alt="" width="28" height="28"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="19"></a>
   <div class="nlinks">
     <div class="navitem">
       <button class="navlink" type="button" aria-expanded="false" aria-haspopup="true">Product <span class="car"><svg class="plic em" aria-hidden="true"><use href="#i-caret"/></svg></span></button>
       <div class="mega"><div class="megawrap">
         <div>
-          <div class="mlabel">The sales team a solo seller never had</div>
+          <div class="mlabel">For founding sellers</div>
           <div class="mgrid">
-            <a class="mitem" href="/deal-room"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-room"/></svg></span><div><div class="mt">Deal Room</div><div class="md">Every deal in one place, cited to the call</div></div></a>
-            <a class="mitem" href="/call-prep"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-prep"/></svg></span><div><div class="mt">Call Prep</div><div class="md">Walk in briefed, with the gap questions</div></div></a>
-            <a class="mitem" href="/practice"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-practice"/></svg></span><div><div class="mt">Practice</div><div class="md">Rehearse your real buyer, with curveballs</div></div></a>
-            <a class="mitem" href="/qualification"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-qual"/></svg></span><div><div class="mt">Qualification</div><div class="md">Who actually buys, scored on your method</div></div></a>
-            <a class="mitem" href="/provenchat"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><div class="mt">ProvenChat</div><div class="md">Ask across every deal, with the quote</div></div></a>
-            <a class="mitem" href="/content-library"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-library"/></svg></span><div><div class="mt">Content Library</div><div class="md">Answers worth reusing, pulled from calls</div></div></a>
-            <a class="mitem" href="/prospect-match"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-match"/></svg></span><div><div class="mt">Prospect Match</div><div class="md">Prospects who want what your buyers asked for</div></div></a>
-            <a class="mitem" href="/agents"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-agents"/></svg></span><div><div class="mt">Agents</div><div class="md">They do the work, and learn from your calls</div></div></a>
+            <a class="mitem" href="/deal-room"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-room"/></svg></span><div><div class="mt">Deal Room</div><div class="md">One shared record for each deal</div></div></a>
+            <a class="mitem" href="/call-prep"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-prep"/></svg></span><div><div class="mt">Call Prep</div><div class="md">Plan the agenda and what to ask</div></div></a>
+            <a class="mitem" href="/practice"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-practice"/></svg></span><div><div class="mt">Practice</div><div class="md">Rehearse out loud with an AI buyer</div></div></a>
+            <a class="mitem" href="/qualification"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-qual"/></svg></span><div><div class="mt">Qualification</div><div class="md">Find the questions still open</div></div></a>
+            <a class="mitem" href="/provenchat"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><div class="mt">Principal &amp; ProvenChat</div><div class="md">Explore AI sales team coordination</div></div></a>
+            <a class="mitem" href="/content-library"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-library"/></svg></span><div><div class="mt">Content Library</div><div class="md">Reuse answers from your calls</div></div></a>
+            <a class="mitem" href="#main-content" aria-current="page"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-match"/></svg></span><div><div class="mt">Prospect Match</div><div class="md">Check the evidence for fit</div></div></a>
+            <a class="mitem" href="/agents"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-agents"/></svg></span><div><div class="mt">Agents</div><div class="md">See who can help with a deal</div></div></a>
           </div>
         </div>
         <div class="mrail">
           <div class="mlabel">Works with the recorder you use</div>
           <span class="rowlink"><span class="dotm"></span>The notetaker you use</span>
           <span class="rowlink"><span class="dotm"></span>Zoom, Teams, Meet</span>
-          <span class="rowlink"><span class="dotm"></span>Any transcript or audio</span>
-          <a class="megacard" href="/no-crm"><div class="mt">No CRM necessary &#8250;</div><div class="md">Start clean from your calls, sync a CRM later.</div></a>
+          <span class="rowlink"><span class="dotm"></span>Supported recordings and transcripts</span>
+          <a class="megacard" href="/no-crm"><div class="mt">No CRM necessary &#8250;</div><div class="md">Start with one buyer conversation.</div></a>
         </div>
       </div></div>
     </div>
@@ -364,28 +585,230 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800;letter-spac
       <div class="mega"><div class="megawrap sol">
         <div class="mcol">
           <div class="mlabel">Who it's for</div>
-          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><div class="mt">Solo founders</div><div class="md">Selling what you built, alone</div></div></a>
-          <a class="mitem" href="/keep-your-workflow"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-prep"/></svg></span><div><div class="mt">Founding AEs</div><div class="md">Employee number six, no playbook</div></div></a>
-          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><div class="mt">Small teams</div><div class="md">A few sellers, no RevOps</div></div></a>
-          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-library"/></svg></span><div><div class="mt">Consultants</div><div class="md">Your own book, your own method</div></div></a>
+          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><div class="mt">Founders who sell</div><div class="md">Turn early deals into a process</div></div></a>
+          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-prep"/></svg></span><div><div class="mt">Founding AEs</div><div class="md">Work deals and build the playbook</div></div></a>
+          <a class="mitem" href="/who-its-for"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><div class="mt">First sales leaders</div><div class="md">Coach the next conversation</div></div></a>
+          <a class="mitem" href="/keep-your-workflow"><span class="mi"><svg class="plic" aria-hidden="true"><use href="#i-library"/></svg></span><div><div class="mt">Keep your workflow</div><div class="md">Start with the tools you use</div></div></a>
         </div>
         <div class="mcol">
           <div class="mlabel">Learn</div>
           <a class="rowlink" href="/vs-chatgpt"><span class="dotm"></span>ProvenLoop vs ChatGPT</a>
-          <a class="rowlink" href="/practice"><span class="dotm"></span>Practice against your real buyer</a>
+          <a class="rowlink" href="/practice"><span class="dotm"></span>Practice out loud</a>
         </div>
       </div></div>
     </div>
     <a class="navlink" href="/why-different">Why We&#39;re Different</a>
   </div>
   <a class="btn w" href="#beta">Join the closed beta</a><button class="nhamb" id="nhamb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="topnav-mobile"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
-</div><div class="mpanel" id="topnav-mobile" hidden><div class="mlabel">The sales team a solo seller never had</div><a class="mrow" href="/deal-room">Deal Room<small>Every deal in one place, cited to the call</small></a><a class="mrow" href="/call-prep">Call Prep<small>Walk in briefed, with the gap questions</small></a><a class="mrow" href="/practice">Practice<small>Rehearse your real buyer, with curveballs</small></a><a class="mrow" href="/qualification">Qualification<small>Who actually buys, scored on your method</small></a><a class="mrow" href="/provenchat">ProvenChat<small>Ask across every deal, with the quote</small></a><a class="mrow" href="/content-library">Content Library<small>Answers worth reusing, pulled from calls</small></a><a class="mrow" href="/prospect-match">Prospect Match<small>Prospects who want what your buyers asked for</small></a><a class="mrow" href="/agents">Agents<small>They do the work, and learn from your calls</small></a><div class="mlabel">Works with the recorder you use</div><div class="mtext">The notetaker you use</div><div class="mtext">Zoom, Teams, Meet</div><div class="mtext">Any transcript or audio</div><a class="mrow" href="/no-crm">No CRM necessary<small>Start clean from your calls, sync a CRM later.</small></a><div class="mlabel">Who it&#39;s for</div><a class="mrow" href="/who-its-for">Solo founders<small>Selling what you built, alone</small></a><a class="mrow" href="/keep-your-workflow">Founding AEs<small>Employee number six, no playbook</small></a><a class="mrow" href="/who-its-for">Small teams<small>A few sellers, no RevOps</small></a><a class="mrow" href="/who-its-for">Consultants<small>Your own book, your own method</small></a><div class="mlabel">Learn</div><a class="mrow" href="/vs-chatgpt">ProvenLoop vs ChatGPT</a><a class="mrow" href="/practice">Practice against your real buyer</a><a class="mrow mtop" href="/why-different">Why We&#39;re Different</a></div></nav><main><section class="page active" data-page="prospect-match"><div class="hero"><div class="htext"><div class="eyebrow">Prospect Match</div><h1>Know why a prospect belongs on your list.</h1><p class="lead">Describe the customer you want to reach. Review the evidence for fit and the gaps you’d want to check before starting a conversation.</p><div class="claim vision">Preview &middot; Coordinated prospecting is a vision preview</div><div class="hcta"><a class="btn primary" href="#beta">Join the closed beta</a></div></div><figure class="heroart"><span class="exlabel">Example &middot; illustrative</span><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="t"><title id="t">Why look at this company?</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3a265d"/><stop offset=".56" stop-color="#19162c"/><stop offset="1" stop-color="#1b304a"/></linearGradient><linearGradient id="ink"><stop stop-color="#ff8cd6"/><stop offset=".52" stop-color="#bc9cff"/><stop offset="1" stop-color="#7faaff"/></linearGradient></defs><rect width="1200" height="900" rx="42" fill="url(#bg)"/><rect x="51" y="49" width="1098" height="802" rx="30" fill="#14121f" stroke="#5e547b" stroke-width="2"/><circle cx="116" cy="118" r="19" fill="none" stroke="url(#ink)" stroke-width="10"/><text x="158" y="129" fill="#e7ddff" font-family="Segoe UI,Arial,sans-serif" font-weight="650" font-size="33">Prospect Match</text><text x="903" y="128" fill="#c4b5de" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="23">EXAMPLE  /  09</text><text x="94" y="209" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-weight="650" font-size="48">Why look at this company?</text><path d="M95 302H1104" stroke="#413c54" stroke-width="2"/><circle cx="116" cy="364" r="9" fill="#91baff"/><text x="159" y="350" fill="#c5b9e4" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="26">Ideal customer</text><text x="159" y="399" fill="#fafaff" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="33">Small software team hiring its first rep.</text><path d="M95 439H1104" stroke="#413c54" stroke-width="2"/><circle cx="116" cy="501" r="9" fill="#ffbe81"/><text x="159" y="487" fill="#c5b9e4" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="26">Observed signal</text><text x="159" y="536" fill="#fafaff" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="33">A founding AE role is advertised.</text><path d="M95 576H1104" stroke="#413c54" stroke-width="2"/><circle cx="116" cy="638" r="9" fill="#acedd5"/><text x="159" y="624" fill="#c5b9e4" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="26">Still unknown</text><text x="159" y="673" fill="#fafaff" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="33">Do they already have a sales playbook?</text><rect x="94" y="735" width="1009" height="82" rx="16" fill="#2b2443"/><text x="126" y="787" fill="#e6d8ff" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="30">Research example · No outreach</text></svg><figcaption>Why look at this company? Small software team hiring its first rep. A founding AE role is advertised. Do they already have a sales playbook?</figcaption></figure></div><div class="secs"><div class="sec"><h3>Start with a problem you recognize</h3><p>“Find small software companies hiring their first sales rep.” Give the search a reason that connects to a problem you can solve.</p></div><div class="sec"><h3>Inspect the fit</h3><p>A job opening is a reason to look closer. It doesn’t tell you the founder wants to buy. Check the evidence behind each match.</p></div><div class="sec"><h3>Choose a relevant opener</h3><p>Ask what the new hire will inherit. Let the founder tell you whether a missing playbook is actually a problem.</p></div></div><div class="faq"><div class="faq-q">Does a match mean someone wants to buy?</div><div class="faq-a">No. A match gives you a reason to research the account.</div></div><div class="closeband"><a class="nextlink" href="/qualification">See how to qualify interest &#8594;</a><a class="btn primary" href="#beta">Join the closed beta</a></div></section></main><div class="betaband" id="beta"><div class="betawrap"><div class="betatext"><h2>Which deal would you bring first?</h2><p>Join the closed beta for founders and first sales hires. Start with a buyer conversation, a stalled decision or a follow-up you owe.</p></div><form class="betaform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form></div></div><footer class="foot"><div class="footwrap"><div class="footcol"><div class="wordmark sm"><img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="22" height="22"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="16"></div><div class="fmuted">Your first sales department. Built while you sell.</div><div class="fbrand">Get more from your agents. Build a better sales department. Prove what works.</div></div><div class="footcol"><div class="fhd">Product</div><a href="/agents">Agents</a><a href="/provenchat">ProvenChat</a><a href="/deal-room">Deal Room</a><a href="/call-prep">Call Prep</a><a href="/practice">Practice</a><a href="/qualification">Qualification</a><a href="/content-library">Content Library</a><a href="/prospect-match">Prospect Match</a></div><div class="footcol"><div class="fhd">Audience &amp; workflow</div><a href="/who-its-for">Who it's for</a><a href="/keep-your-workflow">Keep your workflow</a><a href="/no-crm">No CRM</a><a href="/vs-chatgpt">vs ChatGPT</a><a href="/why-different">Why different</a></div><div class="footcol"><div class="fhd">Company</div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="footlegal">&copy; 2026 ProvenLoop. People and deal figures shown are illustrative; no customer data is shown. Capabilities are labeled as available in the beta, development preview or our ambition.</div></footer><script>(function(){
-var links=document.getElementById('links'),hamb=document.getElementById('hamb');
-function closeAll(){document.querySelectorAll('.drop').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.dropbtn');if(b)b.setAttribute('aria-expanded','false');});}
-document.querySelectorAll('.dropbtn').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentElement,was=d.classList.contains('open');closeAll();if(!was){d.classList.add('open');b.setAttribute('aria-expanded','true');}});});
-document.addEventListener('click',closeAll);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();if(links&&links.classList.contains('open')){links.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.focus();}}});
-if(hamb)hamb.addEventListener('click',function(){var o=links.classList.toggle('open');hamb.setAttribute('aria-expanded',o?'true':'false');});
-if(links)links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');hamb.setAttribute('aria-expanded','false');});});
-window.addEventListener('message',function(e){if(!e.data||!e.data.plVideoH)return;document.querySelectorAll('iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.plVideoH)+'px';});});
-})();</script><script id="oldnav-js">(function(){var n=document.getElementById('topnav');if(!n)return;function s(){n.classList.toggle('solid',window.scrollY>36)}s();window.addEventListener('scroll',s,{passive:true});var it=n.querySelectorAll('.navitem');function close(){it.forEach(function(i){i.classList.remove('open');var b=i.querySelector('button.navlink');if(b)b.setAttribute('aria-expanded','false')})}it.forEach(function(i){var b=i.querySelector('button.navlink');if(!b)return;b.addEventListener('click',function(e){e.stopPropagation();var o=!i.classList.contains('open');close();if(o){i.classList.add('open');b.setAttribute('aria-expanded','true')}});i.addEventListener('mouseenter',function(){if(!i.classList.contains('open'))close()});});document.addEventListener('click',function(e){if(!n.contains(e.target))close()});var h=document.getElementById('nhamb'),p=document.getElementById('topnav-mobile');function m(o){p.hidden=!o;h.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('mopen',o)}if(h&&p){h.addEventListener('click',function(e){e.stopPropagation();m(p.hidden)});p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m(false)})});window.addEventListener('resize',function(){if(window.innerWidth>860&&!p.hidden)m(false)})}document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();if(p&&!p.hidden){m(false);h.focus()}}});})();</script></body></html>
+</div><div class="mpanel" id="topnav-mobile" hidden><div class="mlabel">For founding sellers</div><a class="mrow" href="/deal-room">Deal Room<small>One shared record for each deal</small></a><a class="mrow" href="/call-prep">Call Prep<small>Plan the agenda and what to ask</small></a><a class="mrow" href="/practice">Practice<small>Rehearse out loud with an AI buyer</small></a><a class="mrow" href="/qualification">Qualification<small>Find the questions still open</small></a><a class="mrow" href="/provenchat">Principal &amp; ProvenChat<small>Explore AI sales team coordination</small></a><a class="mrow" href="/content-library">Content Library<small>Reuse answers from your calls</small></a><a class="mrow" href="#main-content" aria-current="page">Prospect Match<small>Check the evidence for fit</small></a><a class="mrow" href="/agents">Agents<small>See who can help with a deal</small></a><div class="mlabel">Works with the recorder you use</div><div class="mtext">The notetaker you use</div><div class="mtext">Zoom, Teams, Meet</div><div class="mtext">Supported recordings and transcripts</div><a class="mrow" href="/no-crm">No CRM necessary<small>Start with one buyer conversation.</small></a><div class="mlabel">Who it&#39;s for</div><a class="mrow" href="/who-its-for">Founders who sell<small>Turn early deals into a process</small></a><a class="mrow" href="/who-its-for">Founding AEs<small>Work deals and build the playbook</small></a><a class="mrow" href="/who-its-for">First sales leaders<small>Coach the next conversation</small></a><a class="mrow" href="/keep-your-workflow">Keep your workflow<small>Start with the tools you use</small></a><div class="mlabel">Learn</div><a class="mrow" href="/vs-chatgpt">ProvenLoop vs ChatGPT</a><a class="mrow" href="/practice">Practice out loud</a><a class="mrow mtop" href="/why-different">Why We&#39;re Different</a></div></nav>
+<main id="main-content" class="fs nc">
+  <section class="fs-intro" aria-labelledby="pm-title">
+    <div class="fs-wrap fs-hero">
+      <div class="fs-copy">
+        <div class="fs-kicker"><i></i> Prospect Match</div>
+        <h1 id="pm-title">Turn your best calls into <span>your next prospect list.</span></h1>
+        <p>Ask ProvenChat to find people like the buyers in your strongest conversations. See which calls shaped the search and remove any that took you in the wrong direction.</p>
+        <p>Prospect Match shows how each account fits your ideal customer profile and what you still need to check.</p>
+        <div class="fs-actions"><a class="btn primary" href="#beta">Join the closed beta <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="fs-link" href="#compare">Compare matches <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+      </div>
+      <figure class="fs-stage nc-stage" aria-labelledby="pm-preview">
+        <div class="nc-top"><img src="/pl-mark-64.png" alt="" width="25" height="25"><strong id="pm-preview">ProvenChat</strong><span class="fs-status">Interactive example</span></div>
+        <blockquote class="pm-prompt">“Build a list like my best conversations.”</blockquote>
+        <div class="pm-cap"><span>Source calls</span><span id="pm-count">2 selected</span></div>
+        <div class="pm-calls"><div class="pm-call"><span class="pm-icon"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M2 11v2m4-7v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></span><div><strong>Morrow</strong><small>Won deal · 11–20 employees</small><small>Founder · Software</small></div><button class="pm-toggle" type="button" data-call="0" aria-controls="pm-filter" aria-label="Remove Morrow call" data-name="Morrow">Remove</button></div><div class="pm-call"><span class="pm-icon"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M2 11v2m4-7v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></span><div><strong>Grove Health</strong><small>3 positive signals · 51–100 employees</small><small>VP of Sales · Healthcare</small></div><button class="pm-toggle" type="button" data-call="1" aria-controls="pm-filter" aria-label="Remove Grove Health call" data-name="Grove Health">Remove</button></div></div>
+        <div id="pm-filter" aria-live="polite" aria-atomic="true"><div id="filters-0" class="pm-set" hidden><div class="pm-cap"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M11 3q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9ZM19 1v6m-3-3h6"/></svg> Suggested filters</div><div class="pm-chips"><p>Add a call back to suggest search filters.</p></div></div><div id="filters-1" class="pm-set" hidden><div class="pm-cap"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M11 3q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9ZM19 1v6m-3-3h6"/></svg> Suggested filters</div><div class="pm-chips"><span>Founder</span><span>Software</span><span>United States</span><span>11–20 employees</span></div></div><div id="filters-2" class="pm-set" hidden><div class="pm-cap"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M11 3q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9ZM19 1v6m-3-3h6"/></svg> Suggested filters</div><div class="pm-chips"><span>VP of Sales</span><span>Healthcare</span><span>United States</span><span>51–100 employees</span></div></div><div id="filters-3" class="pm-set"><div class="pm-cap"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M11 3q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9ZM19 1v6m-3-3h6"/></svg> Suggested filters</div><div class="pm-chips"><span>Founder</span><span>VP of Sales</span><span>Software</span><span>Healthcare</span><span>United States</span><span>11–100 employees</span></div></div></div>
+        <figcaption class="pm-tip" id="pm-tip">Try removing Grove Health to focus on smaller software teams.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="fs-band" aria-labelledby="pm-control">
+    <div class="fs-wrap">
+      <h2 id="pm-control">Choose which conversations shape your search.</h2>
+      <div class="fs-three">
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M2 11v2m4-7v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><h3>See the source</h3><p>Start with won deals and calls that showed several signs of progress. Trace job titles, industries and locations back to the conversations and company records behind them.</p></div>
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg><h3>Refine the search</h3><p>A large customer can skew a search for small teams. Remove that call, check the updated filters or describe the change you want in ProvenChat.</p></div>
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="4.5" cy="13" r="2.5"/><circle cx="19.5" cy="13" r="2.5"/><path d="M7 21v-2a5 5 0 0 1 10 0v2M1 20v-1a3 3 0 0 1 3-3m19 4v-1a3 3 0 0 0-3-3"/></svg><h3>Choose how many</h3><p>Review how many people match and how many list contacts you have left this month. Choose how many to add, then select Run to build the list.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="fs-wrap fs-section" id="compare" aria-labelledby="pm-grades">
+    <div class="fs-kicker"><i></i> Account fit</div>
+    <h2 id="pm-grades">See the evidence behind each grade.</h2>
+    <p class="nc-intro">Compare four companies from a sample CSV against one saved profile. Select a grade to see which details matched, which fell outside the target and which are still missing.</p>
+    <div class="pm-profile"><strong>Ideal customer</strong><span>Software</span><span>1–20 employees</span><span>North America</span><span>Founder or founding AE</span></div>
+    <div class="nc-tabs" role="tablist" aria-label="Compare sample accounts by grade"><button type="button" id="grade-0" role="tab" aria-controls="topic-0" aria-selected="true" tabindex="0"><i class="pm-dot strong"></i>Strong</button><button type="button" id="grade-1" role="tab" aria-controls="topic-1" aria-selected="false" tabindex="-1"><i class="pm-dot partial"></i>Possible</button><button type="button" id="grade-2" role="tab" aria-controls="topic-2" aria-selected="false" tabindex="-1"><i class="pm-dot no_match"></i>Weak</button><button type="button" id="grade-3" role="tab" aria-controls="topic-3" aria-selected="false" tabindex="-1"><i class="pm-dot insufficient"></i>Not enough data</button></div>
+    <div class="nc-panel" role="tabpanel" tabindex="0" id="topic-0" aria-labelledby="grade-0">
+ <div class="nc-pair"><div class="nc-source"><div class="pm-account"><h3>Cedar Labs</h3><strong class="pm-badge strong">Strong</strong></div><dl><div><dt>Industry</dt><dd>Software</dd><dd class="pm-verdict match">Match</dd></div><div><dt>Company size</dt><dd>14 employees</dd><dd class="pm-verdict match">Match</dd></div><div><dt>Region</dt><dd>United States</dd><dd class="pm-verdict match">Match</dd></div><div><dt>Job title</dt><dd>Founder</dd><dd class="pm-verdict match">Match</dd></div></dl></div>
+ <div class="nc-ask"><div class="nc-tag"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg> Seller's assessment</div><h3>Research this account first.</h3><p>All four details fit the target. The founder is a reasonable first contact. You still need a reason to reach out.</p><div class="pm-action"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>Check the careers page for signs of a first sales hire.</span></div></div></div></div><div class="nc-panel" role="tabpanel" tabindex="0" id="topic-1" aria-labelledby="grade-1" hidden>
+ <div class="nc-pair"><div class="nc-source"><div class="pm-account"><h3>Lumen Bay</h3><strong class="pm-badge partial">Possible</strong></div><dl><div><dt>Industry</dt><dd>Software</dd><dd class="pm-verdict match">Match</dd></div><div><dt>Company size</dt><dd>38 employees</dd><dd class="pm-verdict nomatch">Outside target</dd></div><div><dt>Region</dt><dd>Canada</dd><dd class="pm-verdict match">Match</dd></div><div><dt>Job title</dt><dd>Founding AE</dd><dd class="pm-verdict match">Match</dd></div></dl></div>
+ <div class="nc-ask"><div class="nc-tag"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg> Seller's assessment</div><h3>Check who makes the purchase.</h3><p>The title, industry and location fit. With 38 employees, the company falls outside your size target. The AE may be able to introduce you to the buyer.</p><div class="pm-action"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>If you pursue it, ask how the team chooses new sales tools.</span></div></div></div></div><div class="nc-panel" role="tabpanel" tabindex="0" id="topic-2" aria-labelledby="grade-2" hidden>
+ <div class="nc-pair"><div class="nc-source"><div class="pm-account"><h3>Fieldline</h3><strong class="pm-badge no_match">Weak</strong></div><dl><div><dt>Industry</dt><dd>Construction</dd><dd class="pm-verdict nomatch">Outside target</dd></div><div><dt>Company size</dt><dd>120 employees</dd><dd class="pm-verdict nomatch">Outside target</dd></div><div><dt>Region</dt><dd>Germany</dd><dd class="pm-verdict nomatch">Outside target</dd></div><div><dt>Job title</dt><dd>Project Manager</dd><dd class="pm-verdict nomatch">Outside target</dd></div></dl></div>
+ <div class="nc-ask"><div class="nc-tag"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg> Seller's assessment</div><h3>Move on to a closer fit.</h3><p>All four details fall outside this profile. If this is your current market, spend the next research hour elsewhere.</p><div class="pm-action"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>Check the source if the company looks misclassified.</span></div></div></div></div><div class="nc-panel" role="tabpanel" tabindex="0" id="topic-3" aria-labelledby="grade-3" hidden>
+ <div class="nc-pair"><div class="nc-source"><div class="pm-account"><h3>Westmere</h3><strong class="pm-badge insufficient">Not enough data</strong></div><dl><div><dt>Industry</dt><dd>Unknown</dd><dd class="pm-verdict unknown">Missing</dd></div><div><dt>Company size</dt><dd>Unknown</dd><dd class="pm-verdict unknown">Missing</dd></div><div><dt>Region</dt><dd>Unknown</dd><dd class="pm-verdict unknown">Missing</dd></div><div><dt>Job title</dt><dd>Founding AE</dd><dd class="pm-verdict match">Match</dd></div></dl></div>
+ <div class="nc-ask"><div class="nc-tag"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg> Seller's assessment</div><h3>Fill in the missing details.</h3><p>The title fits, but the record lacks the company size, industry and location. One known field is too little to grade the account.</p><div class="pm-action"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>Find a current company profile and verify headcount before ruling it out.</span></div></div></div></div>
+    <p class="nc-note">People share their account's grade. A match tells you how closely the account fits your criteria. Interest, budget and purchasing authority still need a conversation.</p>
+  </section>
+  <section class="nc-team" id="research" aria-labelledby="pm-ask">
+    <div class="fs-wrap fs-section nc-split">
+      <div>
+        <div class="fs-kicker"><i></i> From fit to outreach</div>
+        <h2 id="pm-ask">Give your first question a reason.</h2>
+        <p>Cedar Labs fits your profile. Its job posting gives you a timely reason to contact the founder. What will the new hire inherit, and what will they have to build?</p>
+        <p>Write down what you want to learn. Decide which answer would warrant a follow-up and which would tell you to move on.</p>
+        <div class="nc-clipboard"><button type="button" class="nc-copy" data-copy="note" aria-controls="text-note" aria-label="Copy research note for the Cedar Labs example"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>Copy research note</button><span id="status-note" role="status"></span><textarea id="text-note" aria-label="Copy the Cedar Labs example text manually" rows="7" readonly hidden>Cedar Labs | Fictional research example
+Observed on Dec 3, 2026 — the company advertised its first account executive role.
+Working assumption — the founding team may need a way to hand off open deals.
+Unknown — current process, purchase authority, budget and interest.
+Ask — What will the first rep inherit from you, and what will they build from scratch?
+Follow up if commitments are scattered across inboxes. Ask how a new rep will find them.
+Move on if a working process is already in place and no other need emerges.</textarea></div>
+        <a class="fs-link" href="/qualification">See how to qualify a deal <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="pm-research">
+        <div class="nc-tag"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h6M8 17h4"/></svg> Cedar Labs &nbsp;·&nbsp; Fictional example</div>
+        <div class="pm-source"><small>Careers page · Dec 3, 2026</small><strong>“Join us as our first account executive.”</strong></div>
+        <div class="pm-opener"><small>Possible opener</small><blockquote>“I saw you're hiring your first AE. What will they inherit from you, and what will they build from scratch?”</blockquote></div>
+        <div class="nc-clipboard"><button type="button" class="nc-copy" data-copy="opener" aria-controls="text-opener" aria-label="Copy opener for the fictional job posting"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>Copy opener</button><span id="status-opener" role="status"></span><textarea id="text-opener" aria-label="Copy the fictional job posting text manually" rows="7" readonly hidden>I saw you&#x27;re hiring your first AE. What will they inherit from you, and what will they build from scratch?</textarea></div>
+        <div class="nc-switch" role="group" aria-label="Compare possible replies"><button type="button" data-answer aria-pressed="true" aria-controls="response-0">They need help</button><button type="button" data-answer aria-pressed="false" aria-controls="response-1">They're ready</button></div>
+        <div class="pm-replies" aria-live="polite">
+          <div class="pm-reply" id="response-0"><blockquote>“Right now, every follow-up lives in my inbox.”</blockquote><p>Ask how the new rep will find open commitments. The founder has described a handoff problem. Budget is still unknown.</p></div>
+          <div class="pm-reply" id="response-1" hidden><blockquote>“Our playbook is ready. The rep will take over a pipeline we already track.”</blockquote><p>Drop the assumption that they need a handoff process. Thank them and move on unless they raise another need.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="fs-wrap fs-section nc-split nc-preview" aria-labelledby="pm-principal">
+    <div>
+      
+      <h2 id="pm-principal">Tell your agents who to look for once.</h2>
+      <p>When you narrow your market, you shouldn't have to update every assistant, research brief and draft by hand.</p>
+      <p>We're building ProvenLoop Principal to coordinate your own assistants and ProvenLoop agents around the same prospecting goal. You review the proposed changes before your team acts.</p>
+      <a class="fs-link" href="/provenchat">Explore ProvenLoop Principal <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div class="nc-cascade">
+      <div class="nc-change"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M5 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4zM7 9h10M7 13h6"/></svg><div><small>Your direction</small><strong>“Focus on founding sellers at software companies with 20 employees or fewer.”</strong></div></div>
+      <div class="nc-trail">
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg><div><b>Prospect Match</b><span>Separate companies over 20 employees from those with no headcount on file.</span></div></div>
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h6M8 17h4"/></svg><div><b>Your research assistant</b><span>Check company size where it's missing and bring back the source.</span></div></div>
+        <div><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><div><b>Email Writer</b><span>Suggest a question for each reviewed prospect. Leave buying authority open until someone confirms it.</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="nc-questions" aria-labelledby="pm-faq">
+    <div class="fs-wrap fs-section fs-answers">
+      <div><div class="fs-kicker">Getting started</div><h2 id="pm-faq">Common questions</h2><a class="fs-link" href="#beta">Join the closed beta <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+      <div>
+        <details><summary>What if I haven't made my first sale? <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Describe the people and companies you want to reach in ProvenChat, or import an existing CSV. Set your ideal customer profile in Company Context to compare accounts against it.</p><div class="nc-clipboard"><button type="button" class="nc-copy" data-copy="prompt" aria-controls="text-prompt" aria-label="Copy sample prompt for a new prospect list"><svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>Copy sample prompt</button><span id="status-prompt" role="status"></span><textarea id="text-prompt" aria-label="Copy a new prospect list text manually" rows="7" readonly hidden>Find founders at software companies with 1 to 20 employees in the United States.</textarea></div></details>
+        <details><summary>Which calls count as my best conversations? <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>ProvenLoop looks for calls from won deals and calls with at least three positive signals. It skips lost deals and screens out unresolved deal-breaking risks on open opportunities. You choose which calls to keep.</p></details>
+        <details><summary>Can I see if we've already spoken to an account? <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Map the company domain when you import a list. Prospect Match can check for a Deal Room you have access to and show call evidence when available. If the domain is missing, the room check stays open. <a href="/deal-room">Explore the Deal Room</a></p></details>
+        <details><summary>Does building a list start outreach? <svg aria-hidden="true" class="fs-ic" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Run collects contacts for your list. You decide whom to contact and what to say. The examples on this page use fictional data and run no searches.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="betaband" id="beta"><div class="betawrap"><div class="betatext"><h2>Bring a call worth repeating.</h2><p>Join the closed beta with a recent buyer conversation. Look at what moved the deal forward and decide who to reach out to next.</p></div><div><form class="betaform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form><p class="fs-joinnote"><a href="/privacy">Privacy</a></p></div></div></div><footer class="foot"><div class="footwrap"><div class="footcol"><div class="wordmark sm"><img class="pl-mark" src="/pl-mark-64.png" alt="" width="22" height="22"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="16"></div><div class="fmuted">Your first sales department. Built while you sell.</div><div class="fbrand">For the first AE and the founder doing the selling.</div></div><div class="footcol"><div class="fhd">Product</div><a href="/agents">Agents</a><a href="/provenchat">ProvenChat</a><a href="/deal-room">Deal Room</a><a href="/call-prep">Call Prep</a><a href="/practice">Practice</a><a href="/qualification">Qualification</a><a href="/content-library">Content Library</a><a href="#main-content">Prospect Match</a></div><div class="footcol"><div class="fhd">Audience &amp; workflow</div><a href="/who-its-for">Who it's for</a><a href="/keep-your-workflow">Keep your workflow</a><a href="/no-crm">No CRM</a><a href="/vs-chatgpt">vs ChatGPT</a><a href="/why-different">Why we're different</a></div><div class="footcol"><div class="fhd">Company</div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="footlegal">&copy; 2026 ProvenLoop. The accounts, conversations and job posting on this page are illustrative. Capabilities are labeled as available in the beta, development preview or our ambition.</div></footer>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.nc-tabs [role="tab"]')];
+  const calls=[...document.querySelectorAll('[data-call]')];
+  let mask=3;
+  const tips=['Add either call back to rebuild the search.','Only the software founder remains. Both calls were in the US, so the country stays.','Only the healthcare VP remains. The company size range now starts at 51.','Try removing Grove Health to focus on smaller software teams.'];
+  calls.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    mask^=1<<i;
+    const inList=!!(mask&(1<<i));
+    btn.textContent=inList?'Remove':'Add back';
+    btn.closest('.pm-call').classList.toggle('off',!inList);
+    btn.setAttribute('aria-label',btn.textContent+' '+btn.dataset.name+' call');
+    document.querySelectorAll('.pm-set').forEach((el,j)=>el.hidden=j!==mask);
+    document.getElementById('pm-tip').textContent=tips[mask];
+    document.getElementById('pm-count').textContent=String(Number(!!(mask&1))+Number(!!(mask&2)))+' selected';
+  }));
+  const answers=[...document.querySelectorAll('[data-answer]')];
+  answers.forEach(btn=>btn.addEventListener('click',()=>answers.forEach(el=>{
+    el.setAttribute('aria-pressed',String(btn===el));
+    document.getElementById(el.getAttribute('aria-controls')).hidden=btn!==el;
+  })));
+  function select(target) {
+tabs.forEach(tab => {
+      const active = tab===target;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex=active?0:-1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+    });
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click',()=>select(tab));
+    tab.addEventListener('keydown',event=>{
+      const keys={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+      if(!Object.hasOwn(keys,event.key))return;
+      event.preventDefault();
+      const next=tabs[keys[event.key]];
+      select(next);
+      next.focus();
+    });
+  });
+const copies=[...document.querySelectorAll('[data-copy]')];
+  copies.forEach(btn=>btn.addEventListener('click',async()=>{
+    const key=btn.getAttribute('data-copy');
+    const field=document.getElementById('text-'+key);
+    const msg=document.getElementById('status-'+key);
+    msg.textContent='';
+    try {
+      await navigator.clipboard.writeText(field.value);
+      field.hidden=true;
+      msg.textContent=({note:'Research note copied.',opener:'Opener copied.',prompt:'Prompt copied.'})[key];
+    } catch {
+      field.hidden=false;
+      msg.textContent='Use your device’s copy command to copy the selected text.';
+      if(!field.closest('[hidden]')){
+        field.focus();
+        field.select();
+      }
+    }
+  }));
+  const nav = document.getElementById('topnav');
+  const menus = [...nav.querySelectorAll('.navitem')];
+  const mobile = nav.querySelector('#topnav-mobile');
+  const hamburger = nav.querySelector('#nhamb');
+  function closeDesktop() {
+    menus.forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('button.navlink').setAttribute('aria-expanded','false');
+    });
+  }
+  function mobileOpen(open) {
+    mobile.hidden = !open;
+    hamburger.setAttribute('aria-expanded',String(open));
+    nav.classList.toggle('mopen',open);
+  }
+  menus.forEach((menu,i)=>{
+    const trigger = menu.querySelector('button.navlink');
+    const panel = menu.querySelector('.mega');
+    panel.id = 'fs-menu-' + i;
+    trigger.setAttribute('aria-controls',panel.id);
+    trigger.removeAttribute('aria-haspopup');
+    trigger.addEventListener('click',()=>{
+      const isOpen = menu.classList.contains('open');
+      closeDesktop();
+      if (!isOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded','true');
+      }
+    });
+    menu.addEventListener('focusout',e=>{if(e.relatedTarget && !menu.contains(e.relatedTarget)) closeDesktop()});
+  });
+  hamburger.addEventListener('click',()=>mobileOpen(mobile.hidden));
+  document.addEventListener('click',e=>{
+    if (!nav.contains(e.target) || e.target.closest('a')) { closeDesktop(); mobileOpen(false); }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key !== 'Escape') return;
+    const active = nav.querySelector('.navitem.open button.navlink');
+    closeDesktop();
+    if(active) active.focus();
+    if(!mobile.hidden){ mobileOpen(false); hamburger.focus(); }
+  });
+  window.addEventListener('resize',()=>{if(window.innerWidth>860)mobileOpen(false);else closeDesktop()});
+})();
+</script>
+</body></html>
