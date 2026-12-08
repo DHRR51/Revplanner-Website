@@ -8,8 +8,13 @@
       "permanent": false
     },
     {
+      "source": "/account-room",
+      "destination": "/deal-room",
+      "permanent": true
+    },
+    {
       "source": "/account-rooms",
-      "destination": "/account-room",
+      "destination": "/deal-room",
       "permanent": true
     },
     {

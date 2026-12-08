@@ -13,7 +13,7 @@ export default defineConfig({
         'who-its-for': 'who-its-for.html',
         'keep-your-workflow': 'keep-your-workflow.html',
         'practice': 'practice.html',
-        'account-room': 'account-room.html',
+        'deal-room': 'deal-room.html',
         'provenchat': 'provenchat.html',
         'call-prep': 'call-prep.html',
         'qualification': 'qualification.html',
