@@ -1,235 +1,258 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProvenLoop: Your first sales department. Built while you sell.</title><meta name="description" content="Tell us what you want to accomplish. ProvenLoop helps you assemble the right AI team, get the most from every agent and bring your entire workforce together around one common goal."><style>
-:root{--navy:#14121F;--navy2:#1b1830;--panel:#211d33;--panel2:#2b2443;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
---ink:#FAFAFF;--ink2:#C4B5DE;--ink3:#8E88A6;--violet:#8B5CF6;--violetL:#C5B9E4;--violetS:#E7DDFF;--teal:#ACEDD5;--amber:#FFBE81;--blue:#91BAFF;
---grad:linear-gradient(120deg,#ff8cd6,#bc9cff 52%,#7faaff);--ease:cubic-bezier(.16,1,.3,1);--max:1180px}
+/* Homepage */
+:root{color-scheme:dark;--bg:#090910;--white:#f9f8ff;--muted:#bcbace;--subtle:#a8a5be;--line:#ffffff1c;--tint:#c3acff;--grad:linear-gradient(104deg,#ffa3dd 0%,#bb9aff 48%,#80b4ff 98%);--max:1320px;--gutter:clamp(24px,5vw,84px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#07060B;-webkit-font-smoothing:antialiased;line-height:1.5}
-/* background matched to the current live site: aurora + vignette over #07060B */
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(55vw 46vh at 14% -4%,rgba(139,92,246,.34),rgba(0,0,0,0) 60%),radial-gradient(52vw 42vh at 88% 6%,rgba(236,72,153,.23),rgba(0,0,0,0) 60%)}
-.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(130% 92% at 50% 16%,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 100%)}
-main,.betaband,.foot{position:relative;z-index:1}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--white);font:16px/1.6 "Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-/* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(18,15,28,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.navwrap{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:18px;padding:13px 22px}
-.wordmark{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.wpmk{width:26px;height:26px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:14px;color:#1a1230}
-.links{margin-left:auto;display:flex;align-items:center;gap:6px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #96cdff;outline-offset:4px}
+button{border:0;background:none;padding:0}
+.wrap,.navwrap,.footwrap,.footlegal{width:min(calc(100% - 2 * var(--gutter)),var(--max));margin-inline:auto}
+p{color:var(--muted);text-wrap:pretty}
+h1,h2,h3,h4{font-weight:650;line-height:1.1;letter-spacing:-.048em;text-wrap:balance}
+h2{font-size:clamp(34px,3.55vw,54px)}
+h3{font-size:clamp(23px,2.3vw,33px);line-height:1.21;letter-spacing:-.035em}
+h4{font-size:20px;line-height:1.2;letter-spacing:-.03em}
+.gradient{background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent}
+.kicker,.case-label,.status{color:var(--tint);font-size:11px;font-weight:650;line-height:1.45;letter-spacing:.15em;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.spark{width:7px;height:7px;border-radius:50%;background:#dbb8ff;box-shadow:0 0 0 4px #a581ff19,0 0 14px #ae70ff}
+.status{color:#cbc7db;border:1px solid #ffffff29;border-radius:6px;padding:4px 8px;letter-spacing:.025em;font-weight:500;text-transform:none;background:#ffffff04}
+.strong,strong{color:var(--white);font-weight:600}
+.nav{position:sticky;top:0;z-index:20;background:rgba(13,11,21,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(16px)}
+.navwrap,.links,.wordmark,.dropbtn,.btn{display:flex;align-items:center}
+.navwrap{height:74px;justify-content:space-between}
+.wordmark{gap:9px;width:max-content}
+.pl-mark,.pl-word{display:block;object-fit:contain}
+.nav .pl-mark{width:30px;height:30px}
+.nav .pl-word{height:20px}
+.links{gap:clamp(14px,2.3vw,36px);font-size:14px;font-weight:500;color:#d2cfe1}
 .drop{position:relative}
-.dropbtn,.dl{background:none;border:0;color:var(--ink2);font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.dl{display:block}
-.dropbtn:hover,.dl:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-.car{font-size:10px;opacity:.7}
-.dropmenu{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:#1d1930;border:1px solid var(--line2);border-radius:13px;padding:7px;display:none;flex-direction:column;box-shadow:0 30px 70px -30px #000}
-.drop.open .dropmenu{display:flex}
-.navcta{margin-left:6px}
-.hamb{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);font-size:18px;border-radius:9px;padding:5px 11px;cursor:pointer}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 17px;border-radius:11px;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.04);cursor:pointer;transition:transform .15s,box-shadow .2s}
-.btn.primary{border:0;color:#190f2e;background:var(--grad);box-shadow:0 12px 30px -12px rgba(188,156,255,.7)}
-.btn.primary:hover{transform:translateY(-1px)}
-/* page */
-.page{display:none;max-width:var(--max);margin:0 auto;padding:46px 22px 20px}
-.page.active{display:block;animation:fade .4s var(--ease)}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violetL);font-weight:600;margin-bottom:14px}
-h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
-.lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink2);margin-top:16px;max-width:36ch}
-.microcopy{font-size:13px;color:var(--ink3);margin-top:16px;max-width:42ch}
-.hcta{margin-top:24px}
-.claim{display:inline-block;margin-top:16px;font-size:11.5px;color:var(--amber);border:1px solid rgba(255,190,129,.45);border-radius:999px;padding:5px 12px}
-/* hero */
-.hero{display:grid;grid-template-columns:1fr 1.02fr;gap:46px;align-items:center;padding:28px 0 20px}
-.heroart{position:relative;margin:0}
-.heroart svg{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 40px 90px -46px #000}
-.heroart figcaption{margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.45}
-.exlabel{position:absolute;top:14px;left:14px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violetL);background:rgba(20,18,31,.72);border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
-.exlabel.concept{color:var(--amber);border-color:rgba(255,190,129,.5)}
-/* home hero: headline + form on top, film full-width below (old player placement) */
-.homehead{max-width:820px;margin:0 auto;text-align:center;padding:4px 0 0}
-.homehead .lead{margin:14px auto 0;max-width:56ch}
-.herobeta{max-width:780px;margin:22px auto 0;text-align:center}
-.herobeta .microcopy{margin:16px auto 0}
-.inlineform{justify-content:center;margin-top:0}
-.herofilm{position:relative;margin:20px 0 4px}
-.filmframe{position:relative;width:100%;aspect-ratio:969/634;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0A090F;box-shadow:0 50px 110px -46px #000}
-.filmframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.herofilm figcaption{margin-top:12px;font-size:12px;color:var(--ink3);text-align:center}
-.herofilm .exlabel.concept{top:14px;left:14px}
-/* film poster */
-.filmposter .posterinner{display:block;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(120% 90% at 30% 0%,#2a1f49,#141020 60%);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 40px 90px -46px #000}
-.orbital{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
-.orbital .pmk{width:62px;height:62px;border-radius:17px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;color:#190f2e;box-shadow:0 0 40px -6px rgba(188,156,255,.8)}
-.orbital .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(197,185,228,.6);animation:spin 7s linear infinite}
-.orbital .ring:before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.postercap{text-align:center}.postercap .pt{font-size:17px;font-weight:700}.postercap .ps{font-size:12.5px;color:var(--ink2);margin-top:4px}
-.playbtn{font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;background:rgba(255,255,255,.05)}
-.filmposter figcaption{margin-top:12px;font-size:12px;color:var(--ink3)}
-/* sections */
-.secs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.secs.wide{margin-top:48px}
-.sec{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:22px;backdrop-filter:blur(8px)}
-.sec h3{font-size:17px;font-weight:700;margin-bottom:9px}
-.sec p{font-size:14px;color:var(--ink2)}
-/* faq */
-.faq{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:1fr 2fr;gap:20px}
-.faq-q{font-size:16px;font-weight:700;color:var(--violetL)}
-.faq-a{font-size:15px;color:var(--ink2)}
-/* close */
-.closeband{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:20px 24px;background:linear-gradient(120deg,rgba(139,92,246,.1),rgba(145,186,255,.05))}
-.nextlink{font-size:16px;font-weight:700;color:var(--ink)}
-.nextlink:hover{color:var(--violetL)}
-.closeband.conv{align-items:center}
-.convh{font-size:19px;font-weight:800}.convs{font-size:14px;color:var(--ink2);margin-top:4px}
-/* org chart */
-.orgsection{margin-top:56px;text-align:center}
-.orgcopy h2{font-size:clamp(24px,3vw,34px);font-weight:800}
-.orgsub{font-size:16px;color:var(--violetL);margin-top:6px;font-weight:600}
-.orgimg{width:100%;max-width:1000px;margin:24px auto 0;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 90px -46px #000}
-/* recorders */
-.recorders{margin-top:52px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:22px 26px;background:rgba(255,255,255,.02)}
-.rectext h3{font-size:18px;font-weight:700}.rectext p{font-size:14px;color:var(--ink2);margin-top:6px;max-width:48ch}
-.reclogos{display:flex;gap:10px;flex-wrap:wrap}
-.reclogo{font-size:13px;font-weight:600;color:var(--ink2);border:1px solid var(--line2);border-radius:10px;padding:9px 15px;background:rgba(255,255,255,.03)}
-/* playbook */
-.playbook{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.playbook h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-top:6px}
-.playbook p{font-size:15px;color:var(--ink2);margin:12px 0 16px}
-/* coordination + collective intelligence */
-.coord{margin-top:62px;display:grid;grid-template-columns:1fr 1.05fr;gap:46px;align-items:start}
-.coord .big{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.05}
-.coordsub{font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--violetL);margin-top:2px}
-.coord p{font-size:15px;color:var(--ink2);margin-top:14px;max-width:48ch}
-.coordq{font-weight:700;color:var(--ink) !important;font-size:16.5px !important}
-.coordpull{margin-top:22px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cascade{margin:0;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);padding:18px;backdrop-filter:blur(8px);box-shadow:0 30px 70px -40px #000}
-.cashd{font-size:12.5px;color:var(--ink);font-weight:700}
-.cashd span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:4px;font-weight:600}
-.casflow{margin-top:14px;display:flex;flex-direction:column;gap:9px}
-.casstep{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025);opacity:0;transform:translateX(-8px);animation:casin .55s var(--ease) forwards}
-.casdot{width:9px;height:9px;flex:none;border-radius:50%;margin-top:5px;background:var(--blue)}
-.casstep.trig .casdot{background:var(--amber);animation:caspulse 1.9s ease-out infinite}
-.casstep.rev .casdot{background:var(--violetL)}
-.casstep.prin{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.08)}
-.casstep.prin .casdot{background:var(--violet);box-shadow:0 0 12px rgba(139,92,246,.8)}
-.casmeta{flex:1;min-width:0}
-.casag{font-size:11.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.castag{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 7px}
-.castag.mine{color:var(--teal);border:1px solid rgba(172,237,213,.5)}
-.castag.pl{color:var(--violetL);border:1px solid rgba(197,185,228,.5)}
-.castxt{font-size:12.5px;color:var(--ink2);margin-top:3px}
-.casstep.trig .castxt,.casstep.prin .castxt{color:var(--ink)}
-.casauth{margin-top:13px;font-size:12px;color:var(--teal);border-top:1px solid var(--line);padding-top:11px}
-@keyframes casin{to{opacity:1;transform:translateX(0)}}
-@keyframes caspulse{0%{box-shadow:0 0 0 0 rgba(255,190,129,.55)}70%{box-shadow:0 0 0 8px rgba(255,190,129,0)}100%{box-shadow:0 0 0 0 rgba(255,190,129,0)}}
-.reinforce{margin-top:34px;border:1px solid rgba(139,92,246,.3);border-radius:16px;padding:22px 24px;background:linear-gradient(120deg,rgba(139,92,246,.09),rgba(145,186,255,.03))}
-.reinforce h3{font-size:18px;font-weight:700}
-.reinforce p{font-size:14.5px;color:var(--ink2);margin-top:10px;max-width:72ch}
-/* hero subhead + premier + loop + unique */
-.hsub{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:2px}
-.premier{max-width:900px;margin:62px auto 0;text-align:center}
-.premier .big{font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1.05}
-.premier p{font-size:16px;color:var(--ink2);margin:18px auto 0;max-width:62ch}
-.premier .coordpull{justify-content:center;font-size:19px}
-.loopsec{margin-top:52px}
-.loophd{text-align:center;max-width:700px;margin:0 auto 22px}
-.loophd h3{font-size:clamp(20px,2.4vw,26px);font-weight:800}
-.loophd p{font-size:14.5px;color:var(--ink2);margin-top:8px}
-.loop{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.loopcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.025)}
-.lnum{width:24px;height:24px;border-radius:7px;background:var(--grad);color:#190f2e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.lname{font-size:14px;font-weight:700;margin-top:10px}
-.lact{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.4}
-.lval{font-size:12px;color:var(--teal);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.lval span{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
-.loopback{text-align:center;font-size:12.5px;color:var(--violetL);margin-top:14px}
-.casgroup{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin:12px 0 8px}
-.casgroup.tmrw{color:var(--teal)}
-.castag.build{color:var(--teal);border:1px solid rgba(172,237,213,.5)}
-.casstep.build{border-color:rgba(172,237,213,.32);background:rgba(172,237,213,.05)}
-.casstep.build .casdot{background:var(--teal)}
-.unique{margin-top:58px;text-align:center;border:1px solid var(--line);border-radius:18px;padding:34px 26px;background:linear-gradient(120deg,rgba(139,92,246,.08),rgba(145,186,255,.03))}
-.unique h2{font-size:clamp(24px,3vw,34px);font-weight:800}
-.unique p{font-size:15.5px;color:var(--ink2);margin:14px auto 0;max-width:64ch}
-.uqgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:22px auto 4px;max-width:880px}
-.uqchip{font-size:12.5px;color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.03)}
-.uqpull{font-weight:600;color:var(--ink) !important}
-/* v4 restructure */
-.leadpull{margin:18px auto 0;font-size:15px;font-weight:700;color:var(--ink)}
-.campaignline{margin:16px auto 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brandband{max-width:var(--max);margin:30px auto 0;text-align:center;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--ink2);padding:16px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.brandband b{color:#fff}
-.econ{max-width:860px;margin:60px auto 0;text-align:center}
-.econ h2{font-size:clamp(24px,3.2vw,38px);font-weight:800;line-height:1.08}
-.econ p{font-size:16px;color:var(--ink2);margin:16px auto 0;max-width:62ch}
-.econ .econlead{color:var(--ink);font-weight:600}
-.coordpull.sm{margin-top:14px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.whosbetter .cashd span{color:var(--amber)}
-.loopclose{text-align:center;margin-top:18px;font-size:clamp(17px,2vw,22px);font-weight:800}
-.loopclose span{display:block;font-size:14px;font-weight:600;color:var(--violetL);margin-top:6px}
-.uqtable{max-width:720px;margin:22px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
-.uqrow{display:grid;grid-template-columns:1.15fr 1fr 1fr;border-bottom:1px solid var(--line)}
-.uqrow:last-child{border-bottom:0}
-.uqrow span{padding:10px 14px;font-size:13px;border-right:1px solid var(--line)}
-.uqrow span:last-child{border-right:0}
-.uqrow span:first-child{color:var(--ink3);font-weight:600}
-.uqrow.head span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--violetL);font-weight:700;background:rgba(139,92,246,.08)}
-.uqtl{text-align:center;font-weight:700;margin-top:16px;font-size:16px}
-.startdeal{max-width:720px;margin:58px auto 0;text-align:center;border:1px solid rgba(139,92,246,.35);border-radius:18px;padding:34px 28px;background:linear-gradient(120deg,rgba(139,92,246,.1),rgba(145,186,255,.04))}
-.startdeal h2{font-size:clamp(24px,3vw,34px);font-weight:800}
-.startdeal>p{font-size:16px;color:var(--ink2);margin-top:10px}
-.startlist{list-style:none;padding:0;margin:20px auto;max-width:470px;text-align:left}
-.startlist li{position:relative;padding:8px 0 8px 28px;font-size:14.5px;color:var(--ink)}
-.startlist li:before{content:"\2713";position:absolute;left:0;color:var(--teal);font-weight:700}
-.startpull{font-size:16px;font-weight:700;margin:6px auto 20px;max-width:46ch}
-.fbrand{font-size:12px;color:var(--violetL);margin-top:8px;max-width:32ch}
-/* beta */
-.betaband{margin-top:16px;border-top:1px solid var(--line);background:linear-gradient(120deg,rgba(139,92,246,.12),rgba(145,186,255,.06))}
-.betawrap{max-width:var(--max);margin:0 auto;padding:44px 22px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.betatext h2{font-size:clamp(22px,2.8vw,32px);font-weight:800}
-.betatext p{font-size:15px;color:var(--ink2);margin-top:10px;max-width:46ch}
-.betaform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.betaform input{flex:1;min-width:220px;font:inherit;font-size:15px;color:var(--ink);background:rgba(10,8,16,.5);border:1px solid var(--line2);border-radius:11px;padding:12px 15px}
-.betaform input:focus{outline:none;border-color:var(--violet)}
-.betamsg{flex-basis:100%;font-size:13.5px;color:var(--teal);min-height:1px}
-.betanote{flex-basis:100%;font-size:12px;color:var(--ink3)}
-/* footer */
-.foot{border-top:1px solid var(--line);background:rgba(12,10,20,.6)}
-.footwrap{max-width:var(--max);margin:0 auto;padding:40px 22px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
-.footcol a{display:block;font-size:13.5px;color:var(--ink2);padding:4px 0}
-.footcol a:hover{color:var(--ink)}
-.fhd{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
-.wordmark.sm{font-size:16px}.fmuted{font-size:13px;color:var(--ink3);margin-top:10px}
-.footlegal{max-width:var(--max);margin:0 auto;padding:16px 22px 34px;font-size:11.5px;color:var(--ink3);border-top:1px solid var(--line)}
-/* policy */
-.policy{max-width:720px}.legalbox{margin:20px 0 24px;border:1px dashed var(--line2);border-radius:14px;padding:26px;color:var(--ink3);font-size:14px}
-/* responsive */
-@media(max-width:860px){
- .hero,.playbook,.betawrap,.orgsection,.coord{grid-template-columns:1fr}
- .hero{gap:28px}.heroart{order:2}
- .loop{grid-template-columns:repeat(2,1fr)}
- .secs{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.footwrap{grid-template-columns:1fr 1fr}
- .links{position:fixed;top:57px;right:0;left:0;background:#171222;border-bottom:1px solid var(--line2);flex-direction:column;align-items:stretch;gap:0;padding:10px;display:none}
- .links.open{display:flex}.hamb{display:block}.navcta{margin:8px 0 0}
- .drop{width:100%}.dropmenu{position:static;display:flex;border:0;box-shadow:none;padding:0 0 0 10px}
- .dropbtn{width:100%;text-align:left}
+.dropbtn{gap:6px;padding-block:12px}
+.car{color:var(--subtle);font-size:12px}
+.dropmenu{position:absolute;top:100%;left:-18px;display:none;min-width:225px;padding:8px;border-radius:15px;border:1px solid var(--line);background:#181725;box-shadow:0 12px 40px #000a}
+.drop.open .dropmenu,.dropmenu a{display:block}
+.dropmenu a{padding:9px 12px;border-radius:8px}
+.dropmenu a:hover{background:#ffffff0e}
+.links a:hover,.dropbtn:hover,.foot a:hover{color:white}
+.hamb{display:none;font-size:25px}
+.btn{justify-content:center;border-radius:10px;white-space:nowrap;padding:0 20px;font-size:14px;font-weight:650;height:49px;letter-spacing:-.015em;transition:transform .16s,filter .16s}
+.primary{background:var(--grad);color:#17112a}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.09)}
+.links .navcta{color:#f6f3ff;background:#ffffff07;border:1px solid #ffffff45;height:41px;padding-inline:17px}
+.navcta:hover{background:#ffffff19}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 47% 69% at 79% 43%,#39246270,transparent),radial-gradient(ellipse 44% 60% at 99% 60%,#65197633,transparent),radial-gradient(ellipse 50% 100% at 24% -28%,#43366e54,transparent),#0b0a14;border-bottom:1px solid var(--line)}
+.atmosphere,.atmosphere svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.atmosphere:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#e6ddff6b .65px,transparent 1px),radial-gradient(circle,#9bc8ff59 .8px,transparent 1.1px);background-size:83px 107px,121px 67px;background-position:0 0,10px 49px;mask-image:linear-gradient(95deg,transparent 20%,black 60%)}
+.hero-grid{padding-block:28px 52px}
+.top-boxes{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid #ffffff26;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#211933c9,#11111fd9 54%,#211931a6)}
+.pitch,.summary{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(21px,2.15vw,34px) clamp(22px,2.45vw,38px)}
+.pitch{container-type:inline-size}
+.pitch .kicker{margin-bottom:12px}
+.summary{border-left:1px solid #ffffff26}
+.lead{color:#d1cde3;font-size:clamp(16px,1.37vw,20px);letter-spacing:-.014em;line-height:1.55}
+h1{font-size:clamp(30px,3.4vw,50px);font-size:7.5cqw;line-height:1.105;font-weight:780;letter-spacing:-.052em;text-wrap:initial}
+h1 .gradient{display:inline-block}
+.spotlight{margin:24px auto 0;width:100%}
+.hero-action{text-align:center;margin-top:25px}
+.hero-action .beta-form{max-width:760px;margin-inline:auto}
+.campaign{margin-bottom:16px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:650;color:#d6baff}
+.hero-action .micro{font-size:14px;max-width:54ch;line-height:1.55;margin:16px auto 0;text-wrap:balance;color:#bcb7d0}
+.beta-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;width:100%;max-width:520px}
+.beta-form input{min-width:0;width:100%;padding:0 15px;height:49px;border-radius:10px;border:1px solid #ffffff38;background:#0c0b15dc;font-size:16px}
+.beta-form input::placeholder{color:#aaa6bb}
+.beta-form input:focus{border-color:var(--tint)}
+.beta-form button{gap:12px}
+.beta-form button:after{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 44%,77% 44%,43% 10%,53% 0,100% 50%,53% 100%,43% 90%,77% 56%,0 56%)}
+.beta-msg{grid-column:1/-1;font-size:14px;color:#ffa6b5}
+.beta-msg:empty{display:none}
+.beta-msg.ok{color:#b9f6d7}
+.micro{margin-top:12px;font-size:13px;color:var(--subtle)}
+.spotlight{min-width:0;position:relative;isolation:isolate}
+.movie{background:linear-gradient(128deg,#d1aaffb0,#938cef55 48%,#7fa5ff87);padding:1px;border-radius:21px;box-shadow:0 20px 60px #0007;overflow:hidden}
+.movie iframe{border:0;display:block;width:100%;height:auto;aspect-ratio:16/10.7;border-radius:20px;background:#0d0c1c}
+.spotlight figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 4px 0;font-size:13px;color:#bfbad5}
+.spotlight figcaption span:first-child{display:flex;align-items:center;gap:9px;color:#edeaff;font-weight:550}
+.spotlight i{display:block;width:9px;height:11px;background:#c7a4ff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.block,.problem{padding-block:clamp(60px,6.6vw,104px)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:6%}
+.problem{grid-template-columns:1.13fr 1fr}
+.problem h2,.intro h2{font-size:clamp(32px,3.12vw,46px)}
+.problem-text>p:not(.kicker),.intro div+div p+p,.signup p:not(.kicker){margin-top:16px}
+.org img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.band{border-block:1px solid var(--line);background:#0e0d18}
+.center{max-width:990px;text-align:center;margin:0 auto clamp(32px,3.5vw,52px)}
+.center p:not(.kicker){max-width:730px;margin:20px auto 0;font-size:17px;text-wrap:balance}
+.center .kicker{justify-content:center}
+.story,.lesson{border-block:1px solid #ffffff22}
+.story-title,.lesson>h3{margin:25px 0 30px}
+.story-title{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.case-label{margin-bottom:10px;color:#ada7c6}
+.story-title h3{max-width:29ch}
+.switch{display:flex;align-items:center;gap:3px;padding:4px;background:#080810;border:1px solid var(--line);border-radius:12px}
+.switch button{border-radius:8px;color:#b2afc9;min-height:39px;font-size:14px;padding:6px 18px;font-weight:550}
+.switch button:hover{color:white}
+.switch button[aria-pressed=true]{color:#fff;background:#33294e;box-shadow:inset 0 0 0 1px #bd98ff40}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(117deg,#211a36,#15172c);border-radius:18px;padding:30px 0;row-gap:28px}
+.panel[hidden]{display:none}
+.panel article{padding:0 clamp(20px,2.4vw,36px)}
+.panel article+article{border-left:1px solid #ffffff20}
+.panel p,.chain p{margin-top:10px;line-height:1.53;font-size:15px}
+.panel .agent{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#d8c7ff;font-size:14px;font-weight:550}
+.agent svg,.chain svg,.steps svg{width:23px;height:23px;flex-shrink:0;color:var(--tint)}
+.panel article:nth-child(2) svg,.chain>div:nth-child(2n) svg,.steps li:nth-child(3n+2) svg{color:#8cbeff}
+.panel article:nth-child(3) svg,.chain>div:last-child svg,.steps li:nth-child(3n) svg{color:#f6a4da}
+.result{display:flex;align-items:center;gap:14px;padding:24px 0;color:#c6c2d7;font-size:15px}
+.result img{flex:none}
+.lesson{margin-top:42px;padding-top:28px}
+.lesson>h3{margin-top:0;max-width:50ch}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.6%;padding:6px 0 30px;border-bottom:1px solid var(--line)}
+.chain .node{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.chain>div:not(:last-child) .node:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#aa8bff99,#938cec35)}
+.chain h4{font-size:18px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
+.steps li{padding:26px 0;border-top:1px solid #ffffff21}
+.steps h3{font-size:24px;display:flex;align-items:center;gap:12px}
+.steps b{margin-left:auto;font-size:13px;color:#9e98b8;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.steps p{margin-top:12px;font-size:15px}
+.steps .gain{color:#ded4fc;margin-top:8px;font-weight:500}
+.closing{text-align:center;margin-top:26px;font-size:clamp(18px,1.65vw,24px);line-height:1.4;color:#eeeaff;font-weight:550;letter-spacing:-.02em;text-wrap:balance}
+.comparison{max-width:960px;margin:auto}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left}
+th,td{padding:14px clamp(10px,1.7vw,26px);border-bottom:1px solid var(--line);font-weight:500;color:#e4e0f2}
+tr>*:first-child{width:25%;color:#aca8bc;padding-left:0}
+thead th{color:#e2caff;background:#231b37;font-size:18px;border-radius:12px 0 0 0}
+thead th:last-child{color:#c1dbff;background:#15223e;border-radius:0 12px 0 0}
+thead th:first-child{background:none;font-size:14px}
+td:nth-child(2){background:#1a152a}
+td:last-child{background:#101629}
+.signup{background:radial-gradient(ellipse 64% 125% at 85% 100%,#251746,transparent),#100e1e}
+.benefits{list-style:none;padding:0;margin-top:22px;display:grid;gap:9px;color:#dedbea}
+.benefits li{display:flex;gap:12px}
+.benefits li:before{content:"✓";color:#c6a6ff;font-weight:650}
+.signup-action form{margin-top:25px}
+.footwrap{display:grid;grid-template-columns:1.55fr 1fr 1fr .55fr;gap:32px;padding:60px 0 40px}
+.foot a,.fmuted,.fbrand,.footlegal{display:block;color:var(--subtle);font-size:14px}
+.foot a{padding-block:4px}
+.fhd{margin-bottom:12px;font-weight:600;font-size:14px}
+.fmuted{margin:18px 0 8px;color:#ddd8ed}
+.fbrand{max-width:32ch}
+.footlegal{font-size:12px;border-top:1px solid var(--line);padding:22px 0 32px}
+@media(max-width:1100px){
+  :root{--gutter:4vw}
+  .beta-form button{padding-inline:13px;gap:7px}
+  .split{gap:4%}
+  .problem{grid-template-columns:1fr 1fr}
+  .chain h4{font-size:16px}
+  .links{gap:18px}
+  .footwrap{gap:20px}
 }
-@media(max-width:520px){.footwrap{grid-template-columns:1fr}}
+@media(max-width:940px){
+  .top-boxes{grid-template-columns:1.12fr 1fr}
+  .summary,.pitch{padding:20px}
+  .lead{font-size:15px;line-height:1.48}
+  .hero-grid{padding-top:22px}
+  .pitch .kicker{font-size:10px;letter-spacing:.11em}
 
-.wordmark .pl-mark{display:block}.wordmark .pl-word{display:block;height:18px;width:auto}.wordmark.sm .pl-word{height:16px}
-.beta-msg.ok{color:var(--teal);font-weight:600}.beta-msg.err{color:var(--amber)}
-.northwind{margin:26px 0 6px}.northwind iframe{display:block;width:100%;min-height:360px;border:0;border-radius:18px;overflow:hidden;background:#0A090F}
-.spotlight{margin:34px 0 10px}.orgimg{height:auto}.spotlight .exlabel{position:static;display:inline-block;margin:0 0 10px}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
-.page{display:block}
-.nav{background:rgba(13,11,21,.96)!important;backdrop-filter:saturate(140%) blur(16px)}
-.orgsection .orgcopy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.orgsection{margin-top:40px}
-.herofilm.spotlight>.exlabel{display:none}
-@media(max-width:700px){.spotlight .filmframe{aspect-ratio:5/7}}
-@media(min-width:861px){.coord .coordcopy{position:sticky;top:96px}}
-.betaform input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .split{gap:28px}
+  .problem,.intro{grid-template-columns:1fr;text-align:center}
+  .problem-text{grid-row:1}
+  .problem-text,.intro>div{max-width:700px;margin-inline:auto}
+  .problem .kicker,.intro .kicker{justify-content:center}
+  .org{max-width:710px;margin-inline:auto}
+  .story-title{align-items:start;flex-direction:column;gap:18px}
+  .story-title h3{max-width:none}
+  .chain{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .chain h4{font-size:18px}
+  .signup .beta-form{grid-template-columns:1fr}
+  .footwrap{grid-template-columns:1fr 1fr 1fr}
+  .footcol:first-child{grid-column:1/-1}
+  .fbrand{max-width:none}
+}
+@media(max-width:790px){
+  .top-boxes{grid-template-columns:1fr;text-align:center}
+  .summary{border-left:0;border-top:1px solid #ffffff21;padding:15px 20px}
+  .pitch{align-items:center;padding:21px 16px}
+  .pitch .kicker{margin-bottom:10px;justify-content:center}
+  .lead{max-width:56ch;margin-inline:auto;text-wrap:balance}
+  h1{font-size:min(7.35cqw,42px)}
+  .hero-grid{padding-block:18px 38px}
+  .spotlight{margin-top:18px}
+
+  .navwrap{height:62px}
+  .hamb{display:block}
+  .links{display:none;position:absolute;top:100%;inset-inline:0;background:#12101f;align-items:stretch;max-height:calc(100dvh - 62px);overflow:auto;padding:18px var(--gutter) 24px;box-shadow:0 18px 36px #0009}
+  .links.open{display:flex;flex-direction:column;gap:0}
+  .dropbtn,.links>.dl{width:100%;padding:12px 0}
+  .dropmenu{position:static;background:#1b192a;box-shadow:none}
+  .links .navcta{margin-top:16px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+  .signup .split{grid-template-columns:1fr;gap:36px}
+  .signup .beta-form{grid-template-columns:minmax(0,1fr) auto}
+  .panel article{padding-inline:16px}
+  .panel h4{font-size:18px}
+  .panel .agent{font-size:13px}
+  .panel p{font-size:14px}
+  .center p:not(.kicker){font-size:16px}
+  .comparison{font-size:14px}
+}
+@media(max-width:650px){
+  :root{--gutter:5.3vw}
+  body{font-size:15px}
+  .nav .pl-mark{width:25px;height:25px}
+  .nav .pl-word{height:17px}
+  .kicker,.case-label{font-size:10px;letter-spacing:.12em;gap:8px}
+  .movie{border-radius:14px}
+  .movie iframe{border-radius:13px}
+  .spotlight figcaption{font-size:11px;margin:10px 0 0}
+  .spotlight figcaption span:first-child{gap:5px}
+  .block,.problem{padding-block:48px}
+  .problem h2,h2,.intro h2{font-size:clamp(29px,6.3vw,37px)}
+  .org img{border-radius:12px}
+  .panel{grid-template-columns:1fr;padding:0 20px;row-gap:0}
+  .panel article{padding:19px 0}
+  .panel .agent{margin-bottom:8px}
+  .panel article+article{border-left:0;border-top:1px solid var(--line)}
+  .panel p,.chain p{margin-top:6px}
+  .center p:not(.kicker){margin-top:15px;font-size:15px}
+  .story-title{margin:24px 0 17px}
+  .switch{width:100%}
+  .switch button{flex:1;font-size:13px;padding:6px}
+  .result{font-size:14px;align-items:flex-start;padding:20px 0}
+  .chain{grid-template-columns:1fr;gap:20px}
+  .chain>div{display:grid;grid-template-columns:32px 1fr;column-gap:12px}
+  .chain>div .node{grid-row:1/3;flex-direction:column;gap:10px;margin:0}
+  .chain>div:not(:last-child) .node:after{width:1px;background:linear-gradient(#9575ef,#62529a40)}
+  .lesson{margin-top:26px}
+  .intro{gap:16px}
+  .steps{grid-template-columns:1fr}
+  .steps li{padding:18px 0}
+  .steps h3{font-size:21px}
+  .steps p{margin-top:8px}
+  .steps .gain{margin-top:4px}
+  .comparison{font-size:13px;line-height:1.4}
+  td,th{padding:12px 8px;overflow-wrap:anywhere;hyphens:auto}
+  tr>*:first-child{width:26%}
+  thead th,thead th:first-child{font-size:13px}
+  .footwrap{grid-template-columns:1fr 1fr;gap:30px 16px;padding:40px 0}
+  .footcol:last-child{grid-column:1/-1}
+  .footcol:last-child a{display:inline-block;margin-right:20px}
+}
+@media(max-width:490px){
+  .lead{font-size:14px;line-height:1.48;text-wrap:pretty}
+  h1{font-size:clamp(26px,8.8cqw,34px);text-wrap:balance}
+  .summary{padding:14px}
+  .hero-action .micro{font-size:13px}
+  .hero-action{margin-top:21px}
+  .top-boxes{border-radius:14px}
+
+  .beta-form,.signup .beta-form{grid-template-columns:1fr}
+  .beta-form input,.beta-form button{height:47px}
+  .kicker .status{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style><!-- provenloop.io head (site v9) -->
 <link rel="canonical" href="https://www.provenloop.io/" />
 <meta name="theme-color" content="#7C3AED" />
@@ -257,7 +280,225 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800;letter-spac
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/signup.js?v=20261118"></script>
-<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6aa06a12714044000c4d360c"})},document.head.appendChild(o)}initApollo();</script></head><body><div class="aurora"></div><div class="vignette"></div><header class="nav"><div class="navwrap"><a class="wordmark" href="/" aria-label="ProvenLoop home"><img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="26" height="26"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="18"></a><button class="hamb" id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="links">&#9776;</button><nav class="links" id="links"><div class="drop"><button class="dropbtn" aria-expanded="false" aria-haspopup="true">Product <span class="car">&#9662;</span></button><div class="dropmenu"><a class="dl" href="/agents" data-nav="agents">Agents</a><a class="dl" href="/provenchat" data-nav="provenchat">ProvenChat</a><a class="dl" href="/account-room" data-nav="account-room">Account Room</a><a class="dl" href="/call-prep" data-nav="call-prep">Call Prep</a><a class="dl" href="/practice" data-nav="practice">Practice</a><a class="dl" href="/qualification" data-nav="qualification">Qualification</a><a class="dl" href="/content-library" data-nav="content-library">Content Library</a><a class="dl" href="/prospect-match" data-nav="prospect-match">Prospect Match</a></div></div><div class="drop"><button class="dropbtn" aria-expanded="false" aria-haspopup="true">Who it&#39;s for <span class="car">&#9662;</span></button><div class="dropmenu"><a class="dl" href="/who-its-for" data-nav="who-its-for">Who it's for</a><a class="dl" href="/keep-your-workflow" data-nav="keep-your-workflow">Keep your workflow</a><a class="dl" href="/no-crm" data-nav="no-crm">No CRM</a><a class="dl" href="/vs-chatgpt" data-nav="vs-chatgpt">vs ChatGPT</a></div></div><a class="dl" href="/why-different" data-nav="why-different">Why different</a><a class="btn primary navcta" href="#beta">Join the closed beta</a></nav></div></header><main><section class="page active" data-page="home"><div class="homehead"><div class="eyebrow">For founders and founding AEs</div><h1>Your first sales department.<span class="hsub">Built while you sell.</span></h1><p class="lead">Tell us what you want to accomplish. ProvenLoop helps you assemble the right AI team, get the most from every agent and bring your entire workforce together around one common goal.</p><div class="leadpull">Together, you build a sales department uniquely suited to your business.</div><div class="campaignline">Your agents. One mission.</div></div><div class="herobeta"><form class="betaform inlineform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form><p class="microcopy">In the beta, bring one open deal. Check what the buyer committed to, prepare your follow-up and decide what to send.</p></div><figure class="herofilm spotlight"><span class="exlabel concept">Concept preview</span><div class="filmframe"><iframe src="/principal-spotlight.html" title="The ProvenLoop Principal concept preview" scrolling="no" loading="lazy"></iframe></div><figcaption>Concept preview. Silent and looping.</figcaption></figure><div class="brandband">Get more from your agents. <b>Build a better sales department.</b> Prove what works.</div><div class="orgsection"><div class="orgcopy"><h2>Meet your sales department.</h2><p class="orgsub">Seven jobs. One person.</p></div><picture><source media="(max-width:649px)" srcset="/org-mobile.svg"><img class="orgimg" src="/org-chart.png" width="1672" height="941" loading="lazy" alt="The same seller fills seven positions, from VP of Sales to account executive."></picture></div><div class="econ"><h2>How do you build a sales department before you can afford to hire one?</h2><p>You need prospecting, research, deal analysis, coaching, sales operations and a repeatable way to win customers. Today, you are responsible for all of it.</p><p class="econlead">We are building ProvenLoop so one person can assemble, direct and develop an AI sales team around the needs of their business.</p></div><div class="premier"><h2 class="big">Assemble your AI team.<br>Build your sales department.</h2><p>Bring together the agents you already trust and the sales specialists ProvenLoop provides, and put their combined intelligence to work building a sales department around your product, your customers, your goals and the way you sell.</p><div class="coordpull">Your agents. Your expertise. Your sales department. <span class="claim vision">Development preview</span></div></div><div class="coord"><div class="coordcopy"><h3>When one agent learns, the whole team adjusts.</h3><p>Your Claude builds a business case, your ChatGPT challenges its assumptions, and ProvenLoop checks both against what your buyer actually said.</p><p>When one discovers something important, the entire team adjusts its work, and proposes what is worth keeping.</p><p>You get the benefit of their combined expertise and a decision you can make.</p></div><figure class="cascade"><div class="cashd">One deal. The whole team reconsiders.<span>Northwind &middot; illustrative &middot; development preview</span></div><div class="casgroup">Today &middot; the deal moves</div><div class="casflow"><div class="casstep base" style="animation-delay:0.00s"><span class="casdot"></span><div class="casmeta"><div class="casag">Claude <span class="castag mine">your agent</span></div><div class="castxt">Builds the business case from your financial model.</div></div></div><div class="casstep trig" style="animation-delay:0.13s"><span class="casdot"></span><div class="casmeta"><div class="casag">Deal Reader <span class="castag pl">ProvenLoop</span></div><div class="castxt">Finds the buyer expects call volume to double during the pilot.</div></div></div><div class="casstep trig" style="animation-delay:0.26s"><span class="casdot"></span><div class="casmeta"><div class="casag">ChatGPT <span class="castag mine">your agent</span></div><div class="castxt">Flags the methodology. Comparing total hours could mislead.</div></div></div><div class="casstep rev" style="animation-delay:0.39s"><span class="casdot"></span><div class="casmeta"><div class="casag">Claude <span class="castag mine">your agent</span></div><div class="castxt">Revises the model to measure time per follow-up.</div></div></div><div class="casstep rev" style="animation-delay:0.52s"><span class="casdot"></span><div class="casmeta"><div class="casag">Email Writer <span class="castag pl">ProvenLoop</span></div><div class="castxt">Updates the proposed pilot success criteria.</div></div></div><div class="casstep rev" style="animation-delay:0.65s"><span class="casdot"></span><div class="casmeta"><div class="casag">Practice Coach <span class="castag pl">ProvenLoop</span></div><div class="castxt">Revises the CFO rehearsal around the new method.</div></div></div><div class="casstep prin" style="animation-delay:0.78s"><span class="casdot"></span><div class="casmeta"><div class="casag">ProvenLoop Principal <span class="castag pl">ProvenLoop</span></div><div class="castxt">Presents the revised plan, and explains what changed and why.</div></div></div></div><div class="casgroup tmrw">Tomorrow &middot; your department grows</div><div class="casflow"><div class="casstep build" style="animation-delay:0.91s"><span class="casdot"></span><div class="casmeta"><div class="casag">Measurement methodology <span class="castag build">for tomorrow</span></div><div class="castxt">Proposes saving it to your playbook.</div></div></div><div class="casstep build" style="animation-delay:1.04s"><span class="casdot"></span><div class="casmeta"><div class="casag">Discovery playbook <span class="castag build">for tomorrow</span></div><div class="castxt">Proposes adding “How do you measure that today?” to discovery.</div></div></div><div class="casstep build" style="animation-delay:1.17s"><span class="casdot"></span><div class="casmeta"><div class="casag">Training <span class="castag build">for tomorrow</span></div><div class="castxt">Proposes adding the CFO objection to future rehearsals.</div></div></div></div><div class="casauth">Two outcomes from one deal: you have a better next move today, and your sales department grows for tomorrow. You approve both.</div></figure></div><div class="coord whosbetter"><div class="coordcopy"><div class="eyebrow">The differentiation</div><h3>Who is making sure your AI team is actually getting better?</h3><p>ProvenLoop Principal is being developed to evaluate how your agents work together, identify gaps in your sales process, recommend improvements and measure whether those changes produce better results.</p><div class="coordpull sm">You decide what changes. Your team puts it to work. <span class="claim vision">Development preview</span></div></div><figure class="cascade"><div class="cashd">One discovery changes how your entire team sells.<span>Illustrative workflow &middot; development preview</span></div><div class="casflow"><div class="casstep trig" style="animation-delay:0.00s"><span class="casdot"></span><div class="casmeta"><div class="casag">Your sales calls <span class="castag pl">the discovery</span></div><div class="castxt">Reveal that purchasing authority changes as companies grow.</div></div></div><div class="casstep rev" style="animation-delay:0.13s"><span class="casdot"></span><div class="casmeta"><div class="casag">Research agent <span class="castag pl">ProvenLoop</span></div><div class="castxt">Revisits the target market.</div></div></div><div class="casstep rev" style="animation-delay:0.26s"><span class="casdot"></span><div class="casmeta"><div class="casag">Prospecting agent <span class="castag pl">ProvenLoop</span></div><div class="castxt">Adjusts its selection criteria.</div></div></div><div class="casstep rev" style="animation-delay:0.39s"><span class="casdot"></span><div class="casmeta"><div class="casag">Qualification agent <span class="castag pl">ProvenLoop</span></div><div class="castxt">Adds a purchasing-authority check.</div></div></div><div class="casstep rev" style="animation-delay:0.52s"><span class="casdot"></span><div class="casmeta"><div class="casag">Outreach agent <span class="castag pl">ProvenLoop</span></div><div class="castxt">Adapts its messaging.</div></div></div><div class="casstep rev" style="animation-delay:0.65s"><span class="casdot"></span><div class="casmeta"><div class="casag">Practice Coach <span class="castag pl">ProvenLoop</span></div><div class="castxt">Prepares you for a different buying conversation.</div></div></div><div class="casstep prin" style="animation-delay:0.78s"><span class="casdot"></span><div class="casmeta"><div class="casag">ProvenLoop Principal <span class="castag pl">ProvenLoop</span></div><div class="castxt">Proposes testing the revised strategy and measuring the results.</div></div></div></div><div class="casauth">One lesson. A better-equipped sales department.</div></figure></div><div class="loopsec"><div class="loophd"><h3>One team. One loop. A department that compounds.</h3><p>The operating model we are building: the same loop on every deal, so each pass can sharpen the next.</p></div><div class="loop"><div class="loopcard"><div class="lnum">1</div><div class="lname">Assemble</div><div class="lact">Identifies and brings together the right agents.</div><div class="lval"><span>You get</span>Access the expertise you need.</div></div><div class="loopcard"><div class="lnum">2</div><div class="lname">Coordinate</div><div class="lact">Gives agents shared objectives, responsibilities and context.</div><div class="lval"><span>You get</span>Get more from every agent.</div></div><div class="loopcard"><div class="lnum">3</div><div class="lname">Execute</div><div class="lact">Puts the team to work on real opportunities.</div><div class="lval"><span>You get</span>Advance real selling opportunities.</div></div><div class="loopcard"><div class="lnum">4</div><div class="lname">Learn</div><div class="lact">Evaluates decisions, buyer responses and outcomes.</div><div class="lval"><span>You get</span>Understand what influenced the outcome.</div></div><div class="loopcard"><div class="lnum">5</div><div class="lname">Build</div><div class="lact">Turns knowledge into processes, playbooks and training.</div><div class="lval"><span>You get</span>Develop your own processes, playbooks and training.</div></div><div class="loopcard"><div class="lnum">6</div><div class="lname">Improve</div><div class="lact">Tests changes against actual results.</div><div class="lval"><span>You get</span>Test changes against actual results.</div></div></div><div class="loopclose">What worked? How do we know? Should we do it again?<span>That is the loop in ProvenLoop.</span></div></div><div class="unique"><h2>Same subscriptions. Different departments.</h2><p>Two founders could sign up on the same day with identical AI subscriptions. Six months later, our ambition is for them to have two fundamentally different sales departments.</p><div class="uqtable"><div class="uqrow head"><span>&nbsp;</span><span>Founder A</span><span>Founder B</span></div><div class="uqrow"><span>Business</span><span>Healthcare SaaS</span><span>Construction software</span></div><div class="uqrow"><span>AI subscriptions</span><span>Claude + ChatGPT</span><span>Claude + ChatGPT</span></div><div class="uqrow"><span>Sales strategy</span><span>Compliance-led</span><span>Productivity-led</span></div><div class="uqrow"><span>Discovery</span><span>Regulatory exposure</span><span>Labor inefficiencies</span></div><div class="uqrow"><span>Business case</span><span>Risk reduction</span><span>Hours recovered</span></div><div class="uqrow"><span>Coaching</span><span>Procurement objections</span><span>Implementation objections</span></div><div class="uqrow"><span>Playbook</span><span>Healthcare-specific</span><span>Contractor-specific</span></div></div><div class="uqtl">Same agents. Different expertise. Different sales departments.</div><p class="uqpull">Each shaped by its own customers, objectives, decisions and results. That is the compounding value of ProvenLoop. <span class="claim vision">Our ambition</span></p></div><div class="recorders"><div class="rectext"><h3>Keep the recorder you use.</h3><p>Start with a conversation from Fireflies, Fathom or Granola. Bring the question you need answered before the next call.</p></div><div class="reclogos"><span class="reclogo">Fireflies</span><span class="reclogo">Fathom</span><span class="reclogo">Granola</span></div></div><div class="startdeal"><h2>Start with one deal.</h2><p>Bring a recent buyer conversation.</p><ul class="startlist"><li>See what the buyer actually committed to.</li><li>Identify unanswered questions and outstanding promises.</li><li>Prepare your next conversation.</li><li>Review a follow-up grounded in the deal.</li></ul><div class="startpull">Start building your sales department with the work already on your desk.</div><a class="btn primary" href="#beta">Join the closed beta</a></div></section></main><div class="betaband" id="beta"><div class="betawrap"><div class="betatext"><h2>Which deal would you bring first?</h2><p>Join the closed beta for founders and first sales hires. Start with a buyer conversation, a stalled decision or a follow-up you owe.</p></div><form class="betaform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form></div></div><footer class="foot"><div class="footwrap"><div class="footcol"><div class="wordmark sm"><img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="22" height="22"><img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="16"></div><div class="fmuted">Your first sales department. Built while you sell.</div><div class="fbrand">Get more from your agents. Build a better sales department. Prove what works.</div></div><div class="footcol"><div class="fhd">Product</div><a href="/agents">Agents</a><a href="/provenchat">ProvenChat</a><a href="/account-room">Account Room</a><a href="/call-prep">Call Prep</a><a href="/practice">Practice</a><a href="/qualification">Qualification</a><a href="/content-library">Content Library</a><a href="/prospect-match">Prospect Match</a></div><div class="footcol"><div class="fhd">Audience &amp; workflow</div><a href="/who-its-for">Who it's for</a><a href="/keep-your-workflow">Keep your workflow</a><a href="/no-crm">No CRM</a><a href="/vs-chatgpt">vs ChatGPT</a><a href="/why-different">Why different</a></div><div class="footcol"><div class="fhd">Company</div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div><div class="footlegal">&copy; 2026 ProvenLoop. People and deal figures shown are illustrative; no customer data is shown. Capabilities are labeled as available in the beta, development preview or our ambition.</div></footer><script>(function(){
+<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6aa06a12714044000c4d360c"})},document.head.appendChild(o)}initApollo();</script></head><body>
+<header class="nav">
+<div class="navwrap">
+<a class="wordmark" href="/" aria-label="ProvenLoop home">
+<img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="26" height="26">
+<img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="18">
+</a>
+<button class="hamb" id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="links">&#9776;</button>
+<nav class="links" id="links">
+<div class="drop">
+<button class="dropbtn" aria-expanded="false" aria-haspopup="true">Product <span class="car">&#9662;</span>
+</button>
+<div class="dropmenu">
+<a class="dl" href="/agents" data-nav="agents">Agents</a>
+<a class="dl" href="/provenchat" data-nav="provenchat">ProvenChat</a>
+<a class="dl" href="/account-room" data-nav="account-room">Account Room</a>
+<a class="dl" href="/call-prep" data-nav="call-prep">Call Prep</a>
+<a class="dl" href="/practice" data-nav="practice">Practice</a>
+<a class="dl" href="/qualification" data-nav="qualification">Qualification</a>
+<a class="dl" href="/content-library" data-nav="content-library">Content Library</a>
+<a class="dl" href="/prospect-match" data-nav="prospect-match">Prospect Match</a>
+</div>
+</div>
+<div class="drop">
+<button class="dropbtn" aria-expanded="false" aria-haspopup="true">Who it&#39;s for <span class="car">&#9662;</span>
+</button>
+<div class="dropmenu">
+<a class="dl" href="/who-its-for" data-nav="who-its-for">Who it's for</a>
+<a class="dl" href="/keep-your-workflow" data-nav="keep-your-workflow">Keep your workflow</a>
+<a class="dl" href="/no-crm" data-nav="no-crm">No CRM</a>
+<a class="dl" href="/vs-chatgpt" data-nav="vs-chatgpt">vs ChatGPT</a>
+</div>
+</div>
+<a class="dl" href="/why-different" data-nav="why-different">Why different</a>
+<a class="btn primary navcta" href="#join">Join the closed beta</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+  <div class="atmosphere" aria-hidden="true"><svg viewBox="0 0 1440 660" preserveAspectRatio="none">
+    <defs><linearGradient id="rays"><stop stop-color="#7233ef" stop-opacity="0"/><stop offset=".34" stop-color="#ae65ff"/><stop offset=".65" stop-color="#5867ff"/><stop offset="1" stop-color="#ec5dc5"/></linearGradient></defs>
+    <g id="ribbons" fill="none" stroke="url(#rays)"></g>
+  </svg></div>
+  <div class="wrap hero-grid">
+    <div class="top-boxes">
+      <div class="pitch">
+      <p class="kicker"><span class="spark"></span>For founders and founding AEs</p>
+      <h1 id="headline">Your first sales department.<br><span class="gradient">Built while you sell.</span></h1>
+    </div>
+      <div class="summary">
+      <p class="lead">Tell us what you want to accomplish. ProvenLoop helps you assemble the right AI team, get the most from every agent and bring your entire workforce together around one common goal.</p>
+    </div>
+    </div>
+    <figure class="spotlight">
+      <div class="movie">
+        <iframe title="ProvenLoop Principal in the Northwind deal, concept preview" src="/principal-spotlight.html" allowfullscreen loading="eager"></iframe>
+      </div>
+      <figcaption><span><i></i> Principal Spotlight</span><span>Concept preview &nbsp;·&nbsp; 51 sec</span></figcaption>
+    </figure>
+    <div class="hero-action" id="join">
+      <p class="campaign">Your agents. One mission.</p>
+      <form class="betaform inlineform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form>
+      <p class="micro">In the beta, bring one open deal. Check what the buyer committed to, prepare your follow-up and decide what to send.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap split problem">
+  <div class="org"><picture>
+    <source media="(max-width:540px)" srcset="/org-mobile.svg">
+    <img src="/org-chart.png" width="1672" height="941" alt="Seven jobs. One person covers sales leadership, operations, development, enablement, coaching, product marketing and closing." loading="lazy">
+  </picture></div>
+  <div class="problem-text">
+    <p class="kicker">The founder’s job</p>
+    <h2>How do you build a sales department before you can afford to hire one?</h2>
+    <p>You need prospecting, research, deal analysis, coaching, sales operations and a repeatable way to win customers. Today, you are responsible for all of it.</p>
+    <p>We are building ProvenLoop so one person can assemble, direct and develop an AI sales team around the needs of their business.</p>
+  </div>
+</section>
+<section class="band" id="team">
+  <div class="wrap block">
+    <header class="center">
+      <p class="kicker">Your AI team <span class="status">Development preview</span></p>
+      <h2>Assemble your AI team.<br><span class="gradient">Build your sales department.</span></h2>
+      <p>Bring together the agents you already trust and the sales specialists ProvenLoop provides, and put their combined intelligence to work building a sales department around your product, your customers, your goals and the way you sell.</p>
+    </header>
+    <div class="story" data-switcher>
+      <div class="story-title">
+        <div><p class="case-label">Northwind &nbsp; / &nbsp; Illustrative deal</p>
+        <h3>When one agent learns, the whole team adjusts.</h3></div>
+        <div class="switch" aria-label="Northwind timeline">
+          <button type="button" aria-pressed="true" aria-controls="discovery">Discovery</button>
+          <button type="button" aria-pressed="false" aria-controls="today">Today</button>
+          <button type="button" aria-pressed="false" aria-controls="tomorrow">Tomorrow</button>
+        </div>
+      </div>
+      <div class="panel" id="discovery">
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9m7 10V4m7 15v-6"/></svg>Claude</div><h4>Build the business case</h4><p>Your agent uses your financial model to estimate time saved during Northwind’s pilot.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Deal Reader</div><h4>Catch a change in volume</h4><p>The buyer expects call volume to double during the pilot.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6"/></svg>ChatGPT</div><h4>Challenge the comparison</h4><p>Total hours could rise even if each follow-up gets faster. Your agent flags the assumption.</p></article>
+      </div>
+      <div class="panel" id="today" hidden>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-10m-6 0h6v6"/></svg>Claude</div><h4>Revise the model</h4><p>Measure time per follow-up so both periods use the same basis.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Email Writer + Practice Coach</div><h4>Update the pitch</h4><p>The writer revises the pilot criteria. The coach rehearses the CFO’s question about proving savings.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M8 12l3 3 5-6"/></svg>ProvenLoop Principal</div><h4>Review the plan</h4><p>See what changed, why the buyer’s words matter and which follow-up needs your approval.</p></article>
+      </div>
+      <div class="panel" id="tomorrow" hidden>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9m7 10V4m7 15v-6"/></svg>Measurement methodology</div><h4>Save a fair comparison</h4><p>Keep the time-per-follow-up method for future pilots if you approve it.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c4-2 7-1 9 1 2-2 5-3 9-1v15c-3-2-6-2-9 0-3-2-6-2-9 0zM12 6v14"/></svg>Discovery playbook</div><h4>Ask for a baseline</h4><p>Add “How do you measure that today?” to your discovery questions.</p></article>
+        <article><div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Training</div><h4>Practice the hard question</h4><p>Add the CFO’s objection to future rehearsals. You decide which updates to keep.</p></article>
+      </div>
+      <div class="result"><img src="/brand/provenloop-mark.svg" alt="" width="25" height="25"><span>Two outcomes from one deal. <strong>A better next move today and a stronger playbook for tomorrow.</strong> You approve both.</span></div>
+    </div>
+  </div>
+</section>
+<section class="wrap block improve">
+  <div class="split intro">
+    <div><p class="kicker">ProvenLoop Principal <span class="status">Development preview</span></p>
+    <h2>Who is making sure your AI team is actually getting better?</h2></div>
+    <div><p>ProvenLoop Principal is being developed to evaluate how your agents work together, identify gaps in your sales process, recommend improvements and measure whether those changes produce better results.</p>
+    <p class="strong">You decide what changes. Your team puts it to work.</p></div>
+  </div>
+  <div class="lesson">
+    <p class="case-label">Illustrative workflow</p>
+    <h3>Your sales calls reveal that purchasing authority changes as companies grow.</h3>
+    <div class="chain">
+      <div><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6"/></svg></div><h4>Research</h4><p>Revisits the target market.</p></div>
+      <div><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21a8 7 0 0 1 16 0"/></svg></div><h4>Prospecting</h4><p>Adjusts its selection criteria.</p></div>
+      <div><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M8 12l3 3 5-6"/></svg></div><h4>Qualification</h4><p>Adds a purchasing-authority check.</p></div>
+      <div><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></div><h4>Outreach</h4><p>Adapts its messaging.</p></div>
+      <div><div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div><h4>Practice Coach</h4><p>Prepares you for a different buying conversation.</p></div></div>
+    <div class="result"><img src="/brand/provenloop-mark.svg" width="25" height="25" alt=""><span><strong>ProvenLoop Principal</strong> proposes testing the revised strategy and measuring the results.</span></div>
+  </div>
+</section>
+<section class="band" id="loop"><div class="wrap block">
+  <header class="center">
+    <p class="kicker">The ProvenLoop <span class="status">Development preview</span></p>
+    <h2>One team. One loop.<br>A department that compounds.</h2>
+    <p>The operating model we’re building uses the same loop on every deal, so each pass can sharpen the next.</p>
+  </header>
+  <ol class="steps">
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21a8 7 0 0 1 16 0"/></svg>Assemble<b>01</b></h3><p>Identify the right agents for the job.</p><p class="gain">Access the expertise you need.</p></li>
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7M5 15v-3h14v3M2 16h6v5H2zm14 0h6v5h-6zM9 3h6v5H9z"/></svg>Coordinate<b>02</b></h3><p>Give agents shared goals, roles and deal context.</p><p class="gain">Get more from every agent.</p></li>
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-10m-6 0h6v6"/></svg>Execute<b>03</b></h3><p>Put the team to work on real opportunities.</p><p class="gain">Move today’s deal forward.</p></li>
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6"/></svg>Learn<b>04</b></h3><p>Review decisions, buyer responses and results.</p><p class="gain">Understand what shaped the outcome.</p></li>
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c4-2 7-1 9 1 2-2 5-3 9-1v15c-3-2-6-2-9 0-3-2-6-2-9 0zM12 6v14"/></svg>Build<b>05</b></h3><p>Keep the lessons you approve.</p><p class="gain">Develop your own playbooks and training.</p></li>
+    <li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 16-5l2 2m0-6v6h-6m6 3a9 9 0 0 1-16 5l-2-2m0 6v-6h6"/></svg>Improve<b>06</b></h3><p>Test changes against actual results.</p><p class="gain">Decide what to repeat on the next deal.</p></li></ol>
+  <p class="closing">What worked? How do we know? Should we do it again?</p>
+</div></section>
+<section class="wrap block compare">
+  <header class="center"><p class="kicker">Our ambition</p>
+  <h2>Same subscriptions. <span class="gradient">Different departments.</span></h2>
+  <p>Two founders could sign up on the same day with identical AI subscriptions. Six months later, our ambition is for them to have two fundamentally different sales departments.</p></header>
+  <div class="comparison"><table aria-label="Illustrative comparison of two founders’ sales departments"><thead><tr><th scope="col"></th><th scope="col">Founder A</th><th scope="col">Founder B</th></tr></thead><tbody>
+<tr><th scope="row">Business</th><td>Healthcare SaaS</td><td>Construction software</td></tr>
+<tr><th scope="row">AI subscriptions</th><td>Claude + ChatGPT</td><td>Claude + ChatGPT</td></tr>
+<tr><th scope="row">Sales strategy</th><td>Compliance-led</td><td>Productivity-led</td></tr>
+<tr><th scope="row">Discovery</th><td>Regulatory exposure</td><td>Labor inefficiencies</td></tr>
+<tr><th scope="row">Business case</th><td>Risk reduction</td><td>Hours recovered</td></tr>
+<tr><th scope="row">Coaching</th><td>Procurement objections</td><td>Implementation objections</td></tr>
+<tr><th scope="row">Playbook</th><td>Healthcare-specific</td><td>Contractor-specific</td></tr></tbody></table></div>
+  <p class="closing">Together, you build a sales department uniquely suited to your business.</p>
+</section>
+<section id="beta" class="band signup">
+  <div class="wrap block split">
+    <div><p class="kicker"><span class="spark"></span>Available in the closed beta</p>
+    <h2>Start with one deal.</h2>
+    <p>Keep the recorder you use. Bring a recent buyer conversation from Fireflies, Fathom or Granola.</p>
+    <ul class="benefits">
+      <li>See what the buyer actually committed to.</li>
+      <li>Identify unanswered questions and outstanding promises.</li>
+      <li>Prepare your next conversation.</li>
+      <li>Review a follow-up grounded in the deal.</li>
+    </ul></div>
+    <div class="signup-action"><h3>Which deal would you bring first?</h3>
+      <p>Join the closed beta for founders and first sales hires. Start with a buyer conversation, a stalled decision or a follow-up you owe.</p>
+      <form class="betaform inlineform beta-form" novalidate><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Work email" required><button class="btn primary" type="submit">Join the closed beta</button><p class="betamsg beta-msg" role="status" aria-live="polite"></p></form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+<div class="footwrap">
+<div class="footcol">
+<div class="wordmark sm">
+<img class="pl-mark" src="/brand/provenloop-mark.svg" alt="" width="22" height="22">
+<img class="pl-word" src="/brand/provenloop-wordmark-dark.png" alt="ProvenLoop" height="16">
+</div>
+<div class="fmuted">Your first sales department. Built while you sell.</div>
+<div class="fbrand">Get more from your agents. Build a better sales department. Prove what works.</div>
+</div>
+<div class="footcol">
+<div class="fhd">Product</div>
+<a href="/agents">Agents</a>
+<a href="/provenchat">ProvenChat</a>
+<a href="/account-room">Account Room</a>
+<a href="/call-prep">Call Prep</a>
+<a href="/practice">Practice</a>
+<a href="/qualification">Qualification</a>
+<a href="/content-library">Content Library</a>
+<a href="/prospect-match">Prospect Match</a>
+</div>
+<div class="footcol">
+<div class="fhd">Audience &amp; workflow</div>
+<a href="/who-its-for">Who it's for</a>
+<a href="/keep-your-workflow">Keep your workflow</a>
+<a href="/no-crm">No CRM</a>
+<a href="/vs-chatgpt">vs ChatGPT</a>
+<a href="/why-different">Why different</a>
+</div>
+<div class="footcol">
+<div class="fhd">Company</div>
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+</div>
+</div>
+<div class="footlegal">&copy; 2026 ProvenLoop. People and deal figures shown are illustrative; no customer data is shown. Capabilities are labeled as available in the beta, development preview or our ambition.</div>
+</footer>
+<script>(function(){
 var links=document.getElementById('links'),hamb=document.getElementById('hamb');
 function closeAll(){document.querySelectorAll('.drop').forEach(function(d){d.classList.remove('open');var b=d.querySelector('.dropbtn');if(b)b.setAttribute('aria-expanded','false');});}
 document.querySelectorAll('.dropbtn').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentElement,was=d.classList.contains('open');closeAll();if(!was){d.classList.add('open');b.setAttribute('aria-expanded','true');}});});
@@ -265,5 +506,67 @@ document.addEventListener('click',closeAll);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();if(links.classList.contains('open')){links.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.focus();}}});
 hamb.addEventListener('click',function(){var o=links.classList.toggle('open');hamb.setAttribute('aria-expanded',o?'true':'false');});
 links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');hamb.setAttribute('aria-expanded','false');});});
-window.addEventListener('message',function(e){if(!e.data||!e.data.plVideoH)return;document.querySelectorAll('iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.plVideoH)+'px';});});
-})();</script></body></html>
+// The film keeps its original animation, five chapters and playback controls.
+const player = document.querySelector('.movie iframe');
+function fitFilm() {
+  const film = player.contentDocument;
+  if (!film || !film.querySelector('canvas') || film.getElementById('embedded')) return;
+  const style = film.createElement('style');
+  style.id = 'embedded';
+  style.textContent = `
+    main{width:100%;max-width:none}
+    body{background:#111020}
+    nav{padding:12px 16px;gap:12px;background:#100f1c;border-top:1px solid #ffffff12}
+    nav button{border:0;background:none;font-size:13px;padding:6px 3px}
+    nav span{font-variant-numeric:tabular-nums;font-size:12px}
+    #toggle{min-width:47px}
+    input{cursor:pointer}
+    footer{display:grid;grid-template-columns:repeat(5,1fr);padding:0;gap:0;border-top:1px solid #ffffff13}
+    footer button{font-size:12px;line-height:1.3;border:0;border-radius:0;padding:13px 3px;letter-spacing:-.01em;background:none}
+    footer button.active{box-shadow:inset 0 2px #c4a2ff;background:#2a2145}
+    main>p{display:none}
+    @media(max-width:460px){footer button{font-size:11px;padding:12px 1px}nav{padding:8px 12px;gap:7px}nav button,nav span{font-size:11px}}
+  `;
+  film.head.append(style);
+  const labels = ['Call','Follow-up','Practice','Decision','Playbook'];
+  film.querySelectorAll('footer button').forEach((button,i)=>{
+    button.title = button.textContent;
+    button.textContent = labels[i];
+  });
+  const stage = film.querySelector('main');
+  const resize = () => { player.style.height = Math.ceil(stage.getBoundingClientRect().height) + 'px'; };
+  new ResizeObserver(resize).observe(stage);
+  resize();
+}
+player.addEventListener('load',fitFilm);
+fitFilm();
+document.querySelectorAll('[data-switcher]').forEach(group=>{
+  const choices = group.querySelectorAll('button[aria-controls]');
+  choices.forEach((choice,index)=>{
+    choice.addEventListener('click',()=>{
+      choices.forEach(button=>{
+        const selected = button === choice;
+        button.setAttribute('aria-pressed',String(selected));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+    choice.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      event.preventDefault();
+      const target = event.key==='Home'?0:event.key==='End'?choices.length-1:(index+(event.key==='ArrowLeft'?-1:1)+choices.length)%choices.length;
+      choices[target].focus();
+      choices[target].click();
+    });
+  });
+});
+const rays = document.getElementById('ribbons');
+for(let i=0;i<33;i++){
+  const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+  line.setAttribute('d','M 120 '+(666+i*4)+' C 710 '+(668-i*6)+' 850 '+(86+i*21)+' 1520 '+(64+i*5));
+  line.setAttribute('stroke-opacity',String(.07+.11*Math.sin(i*.09)));
+  line.setAttribute('stroke-width','.85');
+  rays.append(line);
+}
+})();</script>
+</body>
+</html>
