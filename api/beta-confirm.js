@@ -13,7 +13,7 @@ import { SUBJECT, renderText, renderHtml } from './_beta-email-copy.js';
 
 const FORM_GUID = '320c5de0-499d-4493-9dcb-a1e6464e02c8';
 const FROM = 'Dan at ProvenLoop <daniel@send.provenloop.io>';
-const REPLY_TO = 'daniel@provenloop.io';
+const REPLY_TO = 'dan@provenloop.io';
 const ALLOWED_ORIGINS = ['https://www.provenloop.io', 'https://provenloop.io'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WINDOW_MS = 15 * 60 * 1000;
