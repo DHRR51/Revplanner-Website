@@ -30,7 +30,7 @@ function field(){
 function swirl(){
  for(let j=0;j<3;j++){let z=t*.44+j*2.094;for(let i=0;i<95;i++){let u=i/95;let a=z+u*3.8;let r=90+u*700;let x=800+Math.cos(a)*r,y=420+Math.sin(a)*r*.46;let col=[purple,cyan,pink][j];glow(x,y,18+u*62,col,.025);fade(.50*(1-u),()=>ring(x,y,1.8+u*1.8,col,1.2))}}
 }
-function mast(){c.drawImage(imgs['ProvenLoop Principal'],52,27,44,44);text('provenloop',107,49,32,white,720,'left');text('NORTHWIND    /    JAN 15 REVIEW',800,50,19,light,600);tag('CONCEPT PREVIEW',1419,49,purple,17)}
+function mast(){c.drawImage(imgs['ProvenLoop Principal'],52,27,44,44);text('provenloop',107,49,32,white,720,'left');text('NORTHWIND    /    JAN 15 REVIEW',800,50,19,light,600)}
 function heading(s,sub){text(s,800,126,50,white,710);if(sub)text(sub,800,188,28,light,470)}
 function core(x,y,r){at(x,y,r/100,()=>{glow(0,0,256,'#793aff',.49);glow(0,0,164,'#fa3cd7',.28);for(let i=0;i<5;i++){let a=t*(i%2?-.78:.66)+i*2.1;ring(0,0,90+i*8,'#bb96ff38',1);ring(0,0,90+i*8,[pink,cyan,purple][i%3],2.9,a,a+1.28);glow(Math.cos(a)* (90+i*8),Math.sin(a)*(90+i*8),12,'#f9edff',.9)}
  for(let i=0;i<64;i++){let a=i*TAU/64+t*.17;line(Math.cos(a)*131,Math.sin(a)*131,Math.cos(a)*(i%4?134:140),Math.sin(a)*(i%4?134:140),'#d6aaff88',1.7)}
