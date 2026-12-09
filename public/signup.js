@@ -34,6 +34,17 @@
     }
   }
 
+  // Cookie preferences (consent.js): campaign tags are kept across pages only with analytics consent.
+  // Without it, a signup still works and carries this page's own tags; nothing is stored.
+  var pending = null;
+  function allowed() { return !!(window.plConsent && window.plConsent.analytics); }
+  function persist(obj) {
+    pending = obj;
+    if (!allowed()) return;
+    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) { /* storage blocked */ }
+  }
+  window.plPersistUtms = function () { if (pending) persist(pending); };
+
   function captureUtms() {
     var fromUrl = {};
     var found = false;
@@ -48,7 +59,7 @@
       }
     } catch (e) { /* no URLSearchParams: fall back to stored */ }
     if (!found) return readStored();
-    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(fromUrl)); } catch (e) { /* storage blocked: use this page's values only */ }
+    persist(fromUrl);
     return fromUrl;
   }
 
@@ -62,7 +73,7 @@
     var def = m ? clean(m.getAttribute('content') || '') : '';
     if (!def || UTMS.utm_campaign) return;
     UTMS.utm_campaign = def;
-    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(UTMS)); } catch (e) { /* storage blocked: this page only */ }
+    persist(UTMS);
   })();
 
   // Current page address with the visit's UTMs written onto it (replacing any utm_* already there).
@@ -117,7 +128,7 @@
 
       button.disabled = true;
       button.textContent = 'Sending...';
-      var utms = readStored();
+      var utms = allowed() ? readStored() : {};
       if (!Object.keys(utms).length) utms = UTMS;
       var context = { pageUri: pageUriWithUtms(utms), pageName: document.title };
       var t = hutk();

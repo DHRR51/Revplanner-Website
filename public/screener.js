@@ -34,7 +34,7 @@
       }
     } catch (e) { /* fall back to stored */ }
     if (!found) return readStored();
-    try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(fromUrl)); } catch (e) { /* storage blocked */ }
+    if (window.plConsent && window.plConsent.analytics) { try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(fromUrl)); } catch (e) { /* storage blocked */ } }
     return fromUrl;
   }
   var UTMS = captureUtms();
