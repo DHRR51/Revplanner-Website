@@ -28,6 +28,16 @@
       "permanent": true
     },
     {
+      "source": "/interview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/interview/thanks",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/beta",
       "destination": "/#beta",
       "permanent": false

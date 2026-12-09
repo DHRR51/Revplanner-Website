@@ -19,6 +19,7 @@
   }
 
   function readStored() {
+    if (!allowed()) return {};
     try {
       var raw = window.sessionStorage.getItem(STORE_KEY);
       if (!raw) return {};
@@ -35,15 +36,12 @@
   }
 
   // Cookie preferences (consent.js): campaign tags are kept across pages only with analytics consent.
-  // Without it, a signup still works and carries this page's own tags; nothing is stored.
-  var pending = null;
-  function allowed() { return !!(window.plConsent && window.plConsent.analytics); }
+  // Without analytics permission, submit the form with the page path only.
+  function allowed() { return !!(window.plConsent && window.plConsent.ready === true && window.plConsent.analytics === true); }
   function persist(obj) {
-    pending = obj;
     if (!allowed()) return;
     try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) { /* storage blocked */ }
   }
-  window.plPersistUtms = function () { if (pending) persist(pending); };
 
   function captureUtms() {
     var fromUrl = {};
@@ -58,36 +56,40 @@
         }
       }
     } catch (e) { /* no URLSearchParams: fall back to stored */ }
-    if (!found) return readStored();
-    persist(fromUrl);
+    if (!found) return {};
     return fromUrl;
   }
 
   var UTMS = captureUtms();
 
-  // Campaign landing pages (e.g. /no-crm) carry <meta name="pl-default-campaign" content="...">.
-  // If this visit has no utm_campaign, tag it with that value (keeping any other UTMs present) and
-  // store it for the visit, so signups that follow are identifiable. Added 2026-11-18 (v9 site).
-  (function () {
+  // Never carry stale attribution into an unconsented submission. Only read
+  // storage once an affirmative analytics choice is available.
+  function attribution() {
+    if (!allowed()) return {};
+    var tags = Object.keys(UTMS).length ? UTMS : readStored();
     var m = document.querySelector('meta[name="pl-default-campaign"]');
     var def = m ? clean(m.getAttribute('content') || '') : '';
-    if (!def || UTMS.utm_campaign) return;
-    UTMS.utm_campaign = def;
-    persist(UTMS);
-  })();
+    if (def && !tags.utm_campaign) tags.utm_campaign = def;
+    return tags;
+  }
+  window.plPersistUtms = function () {
+    if (!allowed()) return;
+    var tags = attribution();
+    if (Object.keys(tags).length) persist(tags);
+  };
+  window.plPersistUtms();
 
-  // Current page address with the visit's UTMs written onto it (replacing any utm_* already there).
   function pageUriWithUtms(utms) {
+    var base = window.location.origin + window.location.pathname;
+    if (!allowed()) return base;
     try {
-      var u = new URL(window.location.href);
+      var u = new URL(base);
       for (var i = 0; i < UTM_KEYS.length; i++) {
-        u.searchParams.delete(UTM_KEYS[i]);
-        if (utms[UTM_KEYS[i]]) u.searchParams.set(UTM_KEYS[i], utms[UTM_KEYS[i]]);
+        var key = UTM_KEYS[i];
+        if (utms[key]) u.searchParams.set(key, utms[key]);
       }
       return u.toString();
-    } catch (e) {
-      return window.location.href;
-    }
+    } catch (e) { return base; }
   }
 
   function hutk() {
@@ -128,10 +130,9 @@
 
       button.disabled = true;
       button.textContent = 'Sending...';
-      var utms = allowed() ? readStored() : {};
-      if (!Object.keys(utms).length) utms = UTMS;
+      var utms = attribution();
       var context = { pageUri: pageUriWithUtms(utms), pageName: document.title };
-      var t = hutk();
+      var t = allowed() ? hutk() : undefined;
       if (t) context.hutk = t;
 
       var fields = [{ objectTypeId: '0-1', name: 'email', value: email }];
@@ -146,12 +147,13 @@
       }
 
       fetch(ENDPOINT, {
+        referrerPolicy: "no-referrer",
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: fields, context: context })
       }).then(function (res) {
         if (!res.ok) throw new Error('HubSpot ' + res.status);
-        if (window.va) window.va('event', { name: 'beta_signup' });
+        if (allowed() && window.va) window.va('event', { name: 'beta_signup' });
         // Confirmation email (server decides if sending is on). Never blocks the redirect for long.
         var fn = form.querySelector('[name="firstname"]');
         var confirm = fetch('/api/beta-confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' },

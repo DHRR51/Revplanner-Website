@@ -20,8 +20,6 @@ export default defineConfig({
         'content-library': 'content-library.html',
         'prospect-match': 'prospect-match.html',
         'agents': 'agents.html',
-        interview: 'interview.html',
-        'interview-thanks': 'interview/thanks.html',
         'beta-thanks': 'beta/thanks.html',
         privacy: 'privacy.html',
         terms: 'terms.html',

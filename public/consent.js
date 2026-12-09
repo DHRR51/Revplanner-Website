@@ -1,6 +1,6 @@
 /* ProvenLoop cookie preferences (2026-12-08).
    Uses HubSpot's consent banner (opt-in by category) as the single source of truth.
-   - Essential: always on. HubSpot loader (shows the banner), signup.js / screener.js form submission,
+   - Essential: always on. HubSpot loader (shows the banner), signup.js form submission,
      /api/beta-confirm. Beta registration works whatever the visitor chooses.
    - Analytics (HubSpot "analytics"): Vercel Web Analytics, and keeping campaign tags (pl_utm) in
      session storage across pages. HubSpot's own analytics cookies are governed by HubSpot itself.
@@ -26,7 +26,7 @@
   function loadApollo() {
     if (loaded.apollo) return; loaded.apollo = true;
     var o = addScript('https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=' + Math.random().toString(36).substring(7));
-    o.onload = function () { if (window.trackingFunctions) window.trackingFunctions.onLoad({ appId: APOLLO_APP }); };
+    o.onload = function () { if (C.marketing && window.trackingFunctions) window.trackingFunctions.onLoad({ appId: APOLLO_APP }); };
   }
   function clearAnalyticsStorage() {
     try { sessionStorage.removeItem('pl_utm'); } catch (e) {}
@@ -54,14 +54,39 @@
   var _hsp = window._hsp = window._hsp || [];
   _hsp.push(['addPrivacyConsentListener', function (consent) {
     var cat = (consent && consent.categories) || {};
-    apply(!!cat.analytics, !!cat.advertisement);
+    apply(cat.analytics === true, cat.advertisement === true);
   }]);
 
-  // Footer "Cookie Preferences" link re-opens HubSpot's banner.
+  // Footer "Cookie Preferences" control (a native <button>) re-opens HubSpot's banner.
+  // If HubSpot is blocked or fails to load, say so; optional tracking simply stays off.
+  function bannerVisible() {
+    var b = document.getElementById('hs-eu-cookie-confirmation');
+    if (!b) return false;
+    var s = window.getComputedStyle(b);
+    return s.display !== 'none' && s.visibility !== 'hidden';
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cookie-prefs]');
     if (!a) return;
     e.preventDefault();
+    var msg = a.nextElementSibling && a.nextElementSibling.classList.contains('pl-cookie-msg') ? a.nextElementSibling : null;
+    if (msg) msg.textContent = '';
     (window._hsp = window._hsp || []).push(['showBanner']);
+    setTimeout(function () {
+      if (!bannerVisible() && msg) msg.textContent = 'Cookie settings could not load. Your browser may be blocking them. Optional analytics and marketing stay off.';
+    }, 1500);
   });
+  // Make the button look like the footer links next to it.
+  function styleButtons() {
+    var btns = document.querySelectorAll('button[data-cookie-prefs]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], ref = b.previousElementSibling;
+      b.style.background = 'none'; b.style.border = '0'; b.style.padding = '0'; b.style.cursor = 'pointer'; b.style.textAlign = 'left';
+      if (ref && ref.tagName === 'A') {
+        var s = window.getComputedStyle(ref);
+        ['display', 'color', 'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'margin', 'textDecoration'].forEach(function (p) { b.style[p] = s[p]; });
+      } else { b.style.font = 'inherit'; b.style.color = 'inherit'; }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', styleButtons); else styleButtons();
 })();
