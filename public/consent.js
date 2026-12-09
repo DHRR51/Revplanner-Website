@@ -52,9 +52,23 @@
   }
 
   var _hsp = window._hsp = window._hsp || [];
+  // Fail closed. HubSpot fires this listener with every category true when no banner is
+  // configured for the domain (verified 2026-12-09 on an unconfigured deployment URL), so a
+  // positive callback alone is not a visitor's choice. Optional tracking turns on only when
+  // HubSpot has also recorded a choice in its consent cookie (__hs_cookie_cat_pref).
+  function choiceRecorded() {
+    try { return /(?:^|;\s*)__hs_cookie_cat_pref=/.test(document.cookie); } catch (e) { return false; }
+  }
+  function decide(cat, retry) {
+    var a = cat.analytics === true, m = cat.advertisement === true;
+    if ((a || m) && !choiceRecorded()) {
+      if (retry) { setTimeout(function () { decide(cat, false); }, 600); }
+      a = false; m = false;
+    }
+    apply(a, m);
+  }
   _hsp.push(['addPrivacyConsentListener', function (consent) {
-    var cat = (consent && consent.categories) || {};
-    apply(cat.analytics === true, cat.advertisement === true);
+    decide((consent && consent.categories) || {}, true);
   }]);
 
   // Footer "Cookie Preferences" control (a native <button>) re-opens HubSpot's banner.

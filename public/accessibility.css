@@ -1,0 +1,160 @@
+/* ProvenLoop display controls. The edge tab moves into the site header on narrow screens. */
+html.pl-dialog-open { overflow:hidden!important }
+html { scroll-padding-top:76px }
+body .pl-skip {
+  position:fixed!important; inset:8px auto auto 8px!important; z-index:2147483500;
+  width:auto!important; height:auto!important; padding:12px 16px; border-radius:8px;
+  background:#fff!important; color:#151122!important; font:600 16px/1.4 system-ui,sans-serif;
+  transform:translateY(-190%)!important; text-decoration:underline; opacity:1!important
+}
+body .pl-skip:focus {transform:none!important}
+html body :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline:3px solid #fff!important; outline-offset:2px!important; box-shadow:0 0 0 6px #5424bb!important
+}
+#pl-access, #pl-display, #pl-display * { box-sizing:border-box }
+#pl-access {
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  width:44px; min-height:44px; margin:0 0 0 10px; padding:0; border:1px solid #8977ad;
+  color:#f5f0ff; background:#211a36; border-radius:13px; cursor:pointer;
+  font:600 14px/1.25 'Geist',system-ui,sans-serif; letter-spacing:.02em; box-shadow:0 3px 14px #0a051330
+}
+#pl-access svg { width:24px; height:24px; color:#ebc2ff; flex-shrink:0 }
+#pl-access span { display:none }
+#pl-access:hover { background:#3c2d60; border-color:#e6c6ff }
+@media(min-width:1100px) {
+  #pl-access {width:auto;gap:7px;padding:0 13px}
+  #pl-access span {display:inline}
+}
+@media(min-width:1400px) and (min-height:420px) {
+  #pl-access {
+    position:fixed; top:45%; transform:translateY(-50%); right:0; z-index:59;
+    padding:14px 8px 16px; width:46px; margin:0; flex-direction:column; gap:9px;
+    border-radius:15px 0 0 15px; border-right:none; box-shadow:-4px 5px 22px #0c061839
+  }
+  #pl-access span { display:block; writing-mode:vertical-rl }
+  #pl-access:focus-visible { right:7px; border-radius:15px }
+}
+@media(max-width:1040px) {
+  #topnav.topnav .in,#nav.nav .in {padding-inline:12px!important}
+  #topnav.topnav .nlinks,#nav.nav .nlinks {gap:12px!important;margin-right:12px!important}
+  #topnav.topnav .navlink,#nav.nav .navlink {font-size:13px!important}
+}
+@media(max-width:540px) {
+  #topnav.topnav .in,#nav.nav .in {padding-inline:9px!important;gap:0!important}
+  #topnav.topnav .btn.w,#nav.nav .in>.btn {font-size:12px!important;padding:9px!important;white-space:nowrap}
+  #topnav.topnav .nhamb,#pl-access {margin-left:6px!important;min-width:44px;height:44px!important}
+  #topnav.topnav .brand .pl-word,#nav.nav .brand .pl-word {height:14px!important;width:auto!important}
+  #topnav.topnav .brand,#nav.nav .brand {margin-right:6px!important;gap:4px!important}
+  #nav.nav .in>.btn {margin-left:auto}
+}
+@media(max-width:415px) {
+  #topnav.topnav .brand .pl-word,#nav.nav .brand .pl-word {display:none!important}
+  #topnav.topnav .brand .pl-mark,#nav.nav .brand .pl-mark {display:block!important; width:27px!important;height:27px!important}
+}
+@media(max-width:315px) {
+  #topnav.topnav .btn.w,#nav.nav .in>.btn {white-space:normal!important;line-height:1.2!important;text-align:center;padding:5px!important}
+}
+#pl-display {
+  position:fixed; inset:0; margin:auto; padding:0; width:min(414px,calc(100% - 24px));
+  max-width:none; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
+  color-scheme:dark; color:#fcfaff; background:#161321; border:1px solid #514761;
+  border-radius:22px; box-shadow:0 28px 95px #03010999; overflow:auto;
+  font:400 16px/1.5 'Geist',system-ui,sans-serif; letter-spacing:normal; text-align:left;
+  overscroll-behavior:contain
+}
+#pl-display:not([open]) {display:none!important}
+#pl-display[open] {display:block}
+#pl-display::backdrop {background:rgb(6 4 15 / 67%);backdrop-filter:blur(4px)}
+#pl-display :is(button,input,label,legend,fieldset,p,h2) {
+  margin:0; padding:0; font:inherit; color:inherit; letter-spacing:normal; text-align:inherit;
+  text-transform:none; background:none; border:none; min-width:0
+}
+#pl-display button,#pl-display label,#pl-display input {cursor:pointer}
+#pl-display button {min-height:44px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center}
+#pl-display .pla-heading,#pl-display .pla-actions {display:flex;align-items:center;gap:12px;padding:17px 22px}
+#pl-display .pla-heading {padding-bottom:8px}
+#pl-display .pla-symbol {display:grid;place-items:center;color:#ebc3ff;background:#34264b;width:38px;height:38px;border-radius:12px}
+#pl-display h2 {font-size:1.4em;font-weight:680;line-height:1.25;letter-spacing:-.03em}
+#pl-display #pla-close {margin-left:auto;width:44px;flex:none;color:#e6def6}
+#pl-display #pla-close:hover,#pl-display #pla-reset:hover {background:#312b40}
+#pl-display .pla-body {padding:0 24px}
+#pl-display #pla-note,#pl-display #pla-system,#pl-display #pla-status {font-size:.94em;color:#d0c9df;line-height:1.5}
+#pl-display #pla-status:not(:empty),#pl-display #pla-system {margin:10px 0;color:#f6d0ff}
+#pl-display fieldset {margin:19px 0 14px}
+#pl-display legend {font-weight:600;margin-bottom:10px}
+#pl-display .pla-sizes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pl-display .pla-sizes label {position:relative;display:block}
+#pl-display .pla-sizes input {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#pl-display .pla-sizes span {
+  display:flex;min-height:46px;align-items:center;justify-content:center;
+  border:1px solid #797088;border-radius:11px;font-weight:600;background:#221e2e
+}
+#pl-display .pla-sizes input:checked+span {background:#e1cbff;border-color:#e1cbff;color:#20112d}
+#pl-display .pla-sizes input:focus-visible+span {outline:3px solid #fff;outline-offset:3px}
+#pl-display .pla-options label {display:flex;align-items:center;gap:13px;min-height:56px;padding:8px 0;border-top:1px solid #393246}
+#pl-display .pla-options svg {color:#dcbaff;flex-shrink:0}
+#pl-display .pla-options span {flex:1;line-height:1.35;font-weight:500}
+#pl-display .pla-options input {
+  appearance:none;position:relative;display:block;width:46px;height:27px;flex-shrink:0;
+  background:#393446;border:1px solid #a29aaf;border-radius:16px
+}
+#pl-display .pla-options input::before {
+  content:"";display:block;position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff
+}
+#pl-display .pla-options input:checked {background:#dabaff;border-color:#dabaff}
+#pl-display .pla-options input:checked::before {background:#24143a;left:22px}
+#pl-display .pla-options input:disabled {cursor:default}
+#pl-display .pla-actions {border-top:1px solid #393246;justify-content:space-between;margin-top:6px;flex-wrap:wrap}
+#pl-display #pla-reset {font-size:.94em;color:#e3d9f3;text-decoration:underline;text-underline-offset:4px;padding:0 5px}
+#pl-display #pla-done {background:linear-gradient(110deg,#ff9fdd,#b4baff);color:#180f25;font-weight:700;padding:0 27px}
+@media(max-width:380px) {
+  #pl-display .pla-body {padding-inline:16px}
+  #pl-display .pla-heading,#pl-display .pla-actions {padding:12px 14px;gap:6px}
+  #pl-display .pla-symbol {display:none}
+  #pl-display #pla-done {padding-inline:20px}
+}
+/* These adaptations are opt-in. Native focus and device motion preferences always work. */
+html body main [style*="--pl-reading-size"] {font-size:var(--pl-reading-size)!important;overflow-wrap:anywhere;max-inline-size:100%}
+html[data-pl-spacing] body main :is(p,li,blockquote,dd,dt,figcaption,td,th,small,summary,.sub,.lead,.lede,.desc,.md,.fs-lede) {line-height:1.95!important}
+html[data-pl-links] body a[href],html[data-pl-links] body a[href] :is(b,strong,span:not(.mi)) {text-decoration:underline!important;text-underline-offset:.2em!important;text-decoration-thickness:.1em!important}
+html[data-pl-motion] {scroll-behavior:auto!important}
+html[data-pl-motion] body *,html[data-pl-motion] body *::before,html[data-pl-motion] body *::after {
+  scroll-behavior:auto!important;animation:none!important;transition:none!important
+}
+html[data-pl-motion] body :is(.reveal,.stagger>*),html[data-pl-motion] body .reveal.in {opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce) {
+  html,body *,body *::before,body *::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  body :is(.reveal,.stagger>*) {opacity:1!important;transform:none!important}
+}
+@media screen {
+html[data-pl-contrast] body,html[data-pl-contrast] body :is(main,footer,#topnav,#nav,#pl-display) {
+  background:#08080d!important;color:#fff!important
+}
+html[data-pl-contrast] body :is(main,footer,#topnav,#nav) :where(div,section,article,aside,header,nav,h1,h2,h3,h4,h5,h6,p,a,b,strong,blockquote,small,summary,button,span,details,li,td,th,em,label,code,input,select,textarea,figcaption,dt,dd) {
+  background-color:#08080d!important;background-image:none!important;color:#fff!important;
+  -webkit-text-fill-color:currentColor!important;border-color:#c8c6d5!important;text-shadow:none!important
+}
+html[data-pl-contrast] body :is(main,footer,#topnav,#nav) :is(a[href],a[href] span) {
+  color:#90e4ff!important;text-decoration:underline!important;text-underline-offset:.18em
+}
+html[data-pl-contrast] body :is(main,footer,#topnav,#nav) :is(button,input,summary,select,textarea) {
+  outline:1px solid #eee;outline-offset:-1px
+}
+html[data-pl-contrast] body :is(main,footer,#topnav,#nav) :is([aria-selected=true],[aria-pressed=true],[aria-current=page]) {
+  outline:3px solid #ffe268!important;outline-offset:-3px
+}
+html[data-pl-contrast] body :is(main,footer,#topnav,#nav) input::placeholder {color:#edeaf8!important;opacity:1}
+html[data-pl-contrast] #pl-display,html[data-pl-contrast] #pl-access {border-color:white!important}
+html[data-pl-contrast] #pl-display :is(#pla-note,#pla-system,#pla-status) {color:#fff}
+}
+@media(forced-colors:active) {
+  #pl-display .pla-sizes input:checked+span {outline:3px solid Highlight;outline-offset:-4px}
+  #pl-display .pla-options input {appearance:auto;accent-color:auto}
+  #pl-display .pla-options input::before {display:none}
+  #pl-display button,#pl-access {border:1px solid ButtonText}
+  html body :is(a,button,input,summary,select,textarea,[tabindex]):focus-visible {outline:3px solid Highlight!important}
+}
+@media print {
+  #pl-display,#pl-access,body .pl-skip,#pl-display::backdrop {display:none!important}
+  html.pl-dialog-open {overflow:visible!important}
+}
