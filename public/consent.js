@@ -56,19 +56,31 @@
   // configured for the domain (verified 2026-12-09 on an unconfigured deployment URL), so a
   // positive callback alone is not a visitor's choice. Optional tracking turns on only when
   // HubSpot has also recorded a choice in its consent cookie (__hs_cookie_cat_pref).
+  var decisionVersion = 0;
   function choiceRecorded() {
-    try { return /(?:^|;\s*)__hs_cookie_cat_pref=/.test(document.cookie); } catch (e) { return false; }
+    try {
+      var choices = document.cookie.split(';').map(function (item) { return item.trim(); })
+        .filter(function (item) { return item.indexOf('__hs_cookie_cat_pref=') === 0; });
+      return choices.length === 1 && choices[0].slice(choices[0].indexOf('=') + 1).trim() !== '';
+    } catch (e) { return false; }
   }
-  function decide(cat, retry) {
+  function decide(cat, retry, version) {
+    // A timer can run after another choice. Only the latest callback may apply.
+    if (version !== decisionVersion) return;
+    if (typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true) {
+      apply(false, false);
+      return;
+    }
     var a = cat.analytics === true, m = cat.advertisement === true;
     if ((a || m) && !choiceRecorded()) {
-      if (retry) { setTimeout(function () { decide(cat, false); }, 600); }
+      if (retry) { setTimeout(function () { decide(cat, false, version); }, 600); }
       a = false; m = false;
     }
     apply(a, m);
   }
   _hsp.push(['addPrivacyConsentListener', function (consent) {
-    decide((consent && consent.categories) || {}, true);
+    var cat = (consent && consent.categories) || {};
+    decide({ analytics: cat.analytics, advertisement: cat.advertisement }, true, ++decisionVersion);
   }]);
 
   // Footer "Cookie Preferences" control (a native <button>) re-opens HubSpot's banner.
@@ -87,7 +99,7 @@
     if (msg) msg.textContent = '';
     (window._hsp = window._hsp || []).push(['showBanner']);
     setTimeout(function () {
-      if (!bannerVisible() && msg) msg.textContent = 'Cookie settings could not load. Your browser may be blocking them. Optional analytics and marketing stay off.';
+      if (!bannerVisible() && msg) msg.textContent = 'Cookie settings could not open. Please reload and try again. Your browser may be blocking the settings panel.';
     }, 1500);
   });
   // Make the button look like the footer links next to it.
