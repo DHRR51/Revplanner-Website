@@ -57,12 +57,18 @@
   // positive callback alone is not a visitor's choice. Optional tracking turns on only when
   // HubSpot has also recorded a choice in its consent cookie (__hs_cookie_cat_pref).
   var decisionVersion = 0;
+  // Returns the categories HubSpot recorded for the visitor, or null when there is no single,
+  // well-formed record. Observed format (preview banner, 2026-12-08/09):
+  // __hs_cookie_cat_pref=1:<analytics>_2:<advertisement>_3:<functionality>, each true|false.
+  // Anything else (missing, empty, duplicated, unexpected) counts as no recorded choice.
   function choiceRecorded() {
     try {
       var choices = document.cookie.split(';').map(function (item) { return item.trim(); })
         .filter(function (item) { return item.indexOf('__hs_cookie_cat_pref=') === 0; });
-      return choices.length === 1 && choices[0].slice(choices[0].indexOf('=') + 1).trim() !== '';
-    } catch (e) { return false; }
+      if (choices.length !== 1) return null;
+      var m = /^1:(true|false)_2:(true|false)_3:(true|false)$/.exec(choices[0].slice(choices[0].indexOf('=') + 1).trim());
+      return m ? { analytics: m[1] === 'true', advertisement: m[2] === 'true' } : null;
+    } catch (e) { return null; }
   }
   function decide(cat, retry, version) {
     // A timer can run after another choice. Only the latest callback may apply.
@@ -72,9 +78,13 @@
       return;
     }
     var a = cat.analytics === true, m = cat.advertisement === true;
-    if ((a || m) && !choiceRecorded()) {
-      if (retry) { setTimeout(function () { decide(cat, false, version); }, 600); }
-      a = false; m = false;
+    if (a || m) {
+      // Fail closed: each category needs both HubSpot's callback and the recorded choice.
+      // A bannerless host reports every category as true even when an old decline is stored.
+      var rec = choiceRecorded();
+      var okA = a && !!rec && rec.analytics === true, okM = m && !!rec && rec.advertisement === true;
+      if ((okA !== a || okM !== m) && retry) { setTimeout(function () { decide(cat, false, version); }, 600); }
+      a = okA; m = okM;
     }
     apply(a, m);
   }
